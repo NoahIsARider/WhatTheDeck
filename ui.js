@@ -36,7 +36,7 @@ function hot(x,y,w,h,t,fn){return btn(x,y,w,h,'',fn,'hot',t)}
 function reset(fn,r=9){
  clearTimeout(timer);scene=fn;stage.replaceChildren();stage.className=data.still?'still':'';stage.style.setProperty('--font',data.font)
  if(r===9){sprite('sky',0,0,640,360);sprite('travelers',207,148,157,115,'actor');sprite('tv',464,220,132,105);sprite('logo',17,-10,262,158)}
- else if(r===5){sprite('rooms0',0,0,640,360);shade();sprite('logo',1,1,111,79);sprite('duo',-46,246,132,108).style.zIndex='6'}
+ else if(r===5){sprite('rooms0',0,0,640,360);shade();sprite('logo',1,1,111,79);sprite('duo',-8,258,143,117).style.cssText+=';z-index:40'}
  else arena(r)
 }
 function shade(){box(0,0,640,360,'shade')}
@@ -145,7 +145,7 @@ function card(id,x,y,w,h,fn,extra='',count=''){
 function library(build=false,back=menu){
  draft=data.deck.slice();filter='All';page=0;edit=build
  function show(){
- reset(show,5);box(119,45,504,280,'poster');sprite('duo',-46,246,132,108,'actor').style.zIndex='6'
+ reset(show,5);box(119,45,504,280,'poster');sprite('duo',-8,258,143,117,'actor').style.cssText+=';z-index:40'
  sprite(edit?'Build Deck':'Card Collection',151,2,279,40)
  let ids=cards.map((c,i)=>i).filter(i=>filter==='All'||filter==='Deck'&&draft.includes(i)||cards[i].type===filter)
  ;['All','Units','Actions','Reality','Rules','Deck'].forEach((v,i)=>plank(131+i*81,51,76,19,v,()=>{filter=v;page=0;show()},v===filter))
