@@ -352,7 +352,16 @@ function mode(){
  box(168,295,300,17,'hint','Pick two adjacent tiles to make a line of three.')
  }
  if(g.id===11){box(280,128,78,98,'tag',g.v).style.fontSize='44px';['Lower','Higher'].forEach((t,i)=>btn(205+i*120,250,111,36,t,()=>go(i),'pink'))}
- if(g.id===12){box(185,150,270,31,'tag','First to two  /  Round '+(g.n+1)+' of 5');['Rock','Paper','Scissors'].forEach((t,i)=>btn(161+i*106,211,99,68,t,()=>go(i),'gold'))}
+ if(g.id===12){
+  paper(185,150,270,31,'First to two  /  Round '+(g.n+1)+' of 5')
+  ;['Rock','Paper','Scissors'].forEach((t,i)=>{
+   const a=btn(150+i*118,182,114,128,'',()=>go(i),'')
+   a.innerHTML='<span class="art" style="width:100%;height:100%;'+paint('rps'+i,114,104,'contain')+'"></span>'
+    +'<span style="position:absolute;left:0;right:0;bottom:2px;text-align:center;font:italic 12px Impact;letter-spacing:1px;color:#f3e2c1;text-shadow:0 1px 2px #000">'+t+'</span>'
+   a.style.cssText+=';background:none;background-color:transparent;border:0;box-shadow:none'
+   a.setAttribute('aria-label',t)
+  })
+ }
  if(g.id===13){box(186,139,263,28,'tag','Place '+(3-g.n)+' more tokens');['Cash','Dignity','Couch'].forEach((t,i)=>btn(161+i*106,187,99,55,t+'<br>'+g.bets[i],()=>go(i),'pink'));btn(212,260,100,32,'Reset',()=>go(3));plank(323,260,100,32,'Deal',()=>go(4),true).disabled=g.n!==3}
 }
 function result(){

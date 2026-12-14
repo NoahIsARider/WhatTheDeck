@@ -150,6 +150,8 @@ atlas.pawn0=['chess',164,134,388,526]
 atlas.pawn1=['chess',815,133,389,526]
 atlas.cell0=['chess',1447,155,512,485]
 // Dance or Die: four hand-inked beat arrows, left/up/down/right.
+sheets['rps']=[1803,645]
+;[[0,142,516,452],[647,0,639,645],[1426,29,377,616]].forEach((r,i)=>atlas['rps'+i]=['rps',r[0],r[1],r[2],r[3]])
 sheets['beat-arrows']=[1983,793]
 ;[[43,238,451,369],[579,169,379,453],[1041,192,372,446],[1495,225,448,377]]
  .forEach((r,i)=>atlas['beat'+i]=['beat-arrows',r[0],r[1],r[2],r[3]])
