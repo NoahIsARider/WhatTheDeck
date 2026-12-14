@@ -38,7 +38,7 @@ function arena(i){
  // not a straight patch - is what hides him.
  const split=!!three
  sprite(split?roomName+'-bg':roomName,0,0,640,360)
- if(!i){sprite('dog',6,26,170,144,'actor');sprite('rabbit',466,20,142,147,'actor')}
+ if(!i){sprite('dog',12,34,150,127,'actor');sprite('rabbit',474,30,125,130,'actor')}
  else{
  // Same apparent height for every rival: the box takes the source cell's own
  // aspect, so contain fills it exactly and nothing is cropped off the top.
@@ -68,7 +68,7 @@ function arena(i){
   const sh=HS[0],sw=Math.round(sh*three[1][0]/three[1][1])
   rival=spriteFit(roomName+'-hero',(roomName==='witch'?640:652)-sw,HS[1],sw,sh,'actor')
  }else{
-  const BX=(roomName==='factory')?628:666
+  const BX=(roomName==='factory')?596:666
   const BH2=(roomName==='factory')?152:H
   const W2=Math.round(BH2*cell[3]/cell[4])
   rival=spriteFit('boss'+b,BX-W2,FEET-BH2,W2,BH2,'actor '+(b===4||b===5?'flip':''),'contain')

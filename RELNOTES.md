@@ -1,16 +1,13 @@
-Rival portraits now share one on-screen height and nothing is cropped.
+Every battle room is now composited from layers cut out of its own concept sheet.
 
-**Fixed**
+**What changed**
 
-- every rival is drawn from its own source aspect at a common 180px height with the feet on the table line, instead of a hardcoded per-boss width against a fixed height with a cropping fit, which cut the top of the head on the wide frames and pushed the figure down into the hand row
-- the rival's speech bubble used to sit permanently over his head; it is now a tooltip on hover or keyboard focus, and the portrait itself is focusable and labelled
-- the boss select poster uses the same rule, so no portrait is cropped there either
-- all seven room screenshots in the README are re-shot
+- five rooms (wrestler, witch, scientist, outpost, warden) ship three separate plates: the room with no table and no character, the rival alone with the torso running past the bottom edge, and the table alone keyed out of a flat backdrop. Draw order is background, rival, table, player, cards, so the table's own curved silhouette hides the rival's waist — no masks, no straight cuts, no floating busts
+- hands are generated fully inside the frame on every rival
+- the factory room gets a background plate and a table plate, and keeps its original Experiment portrait, shrunk and raised so the table no longer swallows him
+- the default duel's dog and rabbit are smaller and seated lower, and the DECK/BIN plate is straight and out of the cards' way
+- every screenshot in the README is re-taken; the hero image is now the dog-and-rabbit duel
 
 **Checks**
 
-`node tests.js` → 26 checks passed. `node scripts/harness.mjs` → 164 atlas entries over 33 sheets, all rects inside their sheets.
-
-**Known gaps**
-
-Card pool is roughly half the design sheet, the card-removal screen is still plain text, the result screen does not report damage or turn counts, and the build has not had a full human playtest. See TODO.md.
+`node tests.js` → 28 checks passed. `node scripts/harness.mjs` → 232 atlas entries over 55 sheets, all rects inside their sheets.
