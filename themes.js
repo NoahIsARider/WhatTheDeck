@@ -436,21 +436,21 @@ function renderThemeMode(g,go){
   if(g.id===77){
     art(r.face,168,128,121,-4)
     print(161,244,140,32,r.title)
-    box(303,123,166,49,'hint',r.hint).style.fontSize='11px'
+    paper(303,123,166,49,r.hint)
     r.choices.forEach((_,i)=>option(i,301,176+45*i,171,39,i===0))
     return
   }
   if(g.id===82){
     art(50,166,124,84,-3)
     print(255,124,211,36,r.title)
-    box(256,161,210,49,'hint',r.hint).style.fontSize='11px'
+    paper(256,161,210,49,r.hint)
     r.choices.forEach((_,i)=>option(i,164+i*104,235,99,47,i===2))
     return
   }
   const face=atlas['card'+g.id]?g.id:r.face
   art(face,167,124,77,-3)
   print(249,121,220,37,r.title)
-  box(249,160,220,44,'hint',r.hint).style.fontSize='11px'
+  paper(249,160,220,44,r.hint)
   if(g.id===67&&g.banked){
     plank(177,226,280,44,'Banked! Watch rival roll',()=>go(2),true)
   }else if(g.id===72){

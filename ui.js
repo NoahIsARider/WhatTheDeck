@@ -40,6 +40,14 @@ function reset(fn,r=9){
  else arena(r)
 }
 function shade(){box(0,0,640,360,'shade')}
+// Hand-made caption strip: torn paper with ink type, used by the challenge
+// screens so nothing there is a rectangular UI box.
+function paper(x,y,w,h,text,size=11){
+ const a=sprite('scrap',x,y,w,h)
+ const t=box(x+8,y+2,w-16,h-4,'crt',text)
+ t.style.cssText+=';color:#251422;font:italic '+size+'px Impact;line-height:1.15'
+ return t
+}
 function pageframe(){box(0,0,640,360,'pageframe')}
 function panel(title,txt='',y=68,h=224,w=370){
  stage.querySelectorAll('button').forEach(b=>b.inert=true);shade()
@@ -287,12 +295,21 @@ function mode(){
  card(g.id,267,112,106,143,()=>{m.phase='game';refresh()})
  btn(238,269,164,31,'Let’s go!',()=>{tone(440,.35);m.phase='game';refresh()},'gold');return
  }
- box(145,14,347,332,'poster')
- box(165,25,305,34,'tag gold title',c.name).style.color='#25151b'
- box(160,65,315,21,'hint',c.effect)
- box(350,86,112,26,'tag gold',g.b+' Rival')
- box(178,86,112,26,'tag pink','You '+g.a)
- box(155,315,324,24,'hint',g.msg||'No time limit.')
+ // No framed panel here any more: the room is dimmed and the challenge sits on
+ // hand-made paper scraps, the way the other mini-game screens are staged.
+ shade()
+ const strip=(x,y,w,h,text,rot=0)=>{
+  sprite('scrap',x,y,w,h)
+  const t=box(x+8,y+2,w-16,h-4,'crt',text)
+  t.style.cssText+=';color:#251422;font:italic 12px Impact;line-height:1.15'
+  if(rot)t.style.transform='rotate('+rot+'deg)'
+  return t
+ }
+ strip(166,18,308,40,c.name,0).style.font='italic 20px Impact'
+ strip(158,64,324,26,c.effect)
+ strip(150,96,110,24,'You '+g.a)
+ strip(380,96,110,24,g.b+' Rival')
+ strip(158,318,324,24,g.msg||'No time limit.')
  if(g.id>=60&&g.id<95){renderThemeMode(g,go);return}
  if(g.id===95){
   ;['Left','Up','Down','Right'].forEach((t,i)=>{
