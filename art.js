@@ -1,0 +1,116 @@
+const sheets={sky:[1671,941],felt:[1672,941],rooms:[1536,1024],cast:[1536,1024],extra:[1774,887],prophet:[2140,717],menu:[1495,1052],cards:[1254,1254]}
+const atlas={
+ logo:['menu',40,5,680,490],travelers:['menu',787,26,630,451],tv:['menu',98,529,580,496],yellow:['menu',860,519,490,101],rose:['menu',860,627,490,95],
+ dog:['cast',0,0,528,501],rabbit:['cast',535,0,436,501],boss3:['cast',980,0,556,507],boss1:['cast',0,520,507,504],boss0:['cast',508,540,501,476],boss2:['cast',1010,519,526,505],
+ boss4:['extra',0,60,890,803],boss5:['extra',895,60,879,803],boss6:['prophet',10,0,1060,717],duo:['prophet',1387,74,751,630]
+}
+for(let i=0;i<6;i++)atlas['rooms'+i]=['rooms',i%2*768+3,Math.floor(i/2)*341+3,761,335]
+for(let i=0;i<25;i++){
+ let y=[0,251,502,738,978,1254],j=Math.floor(i/5)
+ atlas['card'+i]=['cards',i%5*251+3,y[j]+3,244,y[j+1]-y[j]-6]
+}
+function paint(name,bw=0,bh=0,fit=''){
+ let [file,x,y,w,h]=atlas[name]||[name,0,0,...sheets[name]], [W,H]=sheets[file]
+ if(fit==='contain'&&bw&&bh){
+  const s=Math.min(bw/w,bh/h)
+  return 'background-image:url(assets/'+file+'.png);background-size:'+(W*s)+'px '+(H*s)+'px;background-position:'+
+   (-(x*s-(bw-w*s)/2))+'px '+(-(y*s-(bh-h*s)/2))+'px;background-repeat:no-repeat'
+ }
+ if(fit==='cover'&&bw&&bh){
+  // Keep the source cell's own aspect ratio, centred, and crop the overflow.
+  const s=Math.max(bw/w,bh/h)
+  return 'background-image:url(assets/'+file+'.png);background-size:'+(W*s)+'px '+(H*s)+'px;background-position:'+
+   (-(x*s+(w*s-bw)/2))+'px '+(-(y*s+(h*s-bh)/2))+'px;background-repeat:no-repeat'
+ }
+ return 'background-image:url(assets/'+file+'.png);background-size:'+W/w*100+'% '+H/h*100+'%;background-position:'+(x/(W-w||1)*100)+'% '+(y/(H-h||1)*100)+'%;background-repeat:no-repeat'
+}
+function sprite(name,x,y,w,h,c=''){let a=box(x,y,w,h,'art '+c);a.style.cssText+=';'+paint(name);return a}
+function spriteFit(name,x,y,w,h,c='',fit='cover'){let a=box(x,y,w,h,'art '+c);a.style.cssText+=';'+paint(name,w,h,fit);return a}
+function plank(x,y,w,h,t,f,gold=false){let a=btn(x,y,w,h,t,f,'plank');let key=t.replace(/^[^A-Za-z]+/,'');if(lettering.includes(key))return inkLabel(a,key);a.style.cssText+=';'+paint(gold?'yellow':'rose');return a}
+function arena(i){
+ const b=i?m.boss:-1
+ sprite(['den','ring','warden','lab','witch','office','factory','outpost'][b+1],0,0,640,360)
+ if(!i){sprite('dog',6,1,195,165,'actor');sprite('rabbit',455,-6,162,168,'actor')}
+ else{
+ const w=[247,253,231,252,229,235,282][b]
+ spriteFit('boss'+b,627-w,11,w,180,'actor '+(b===4||b===5?'flip':''))
+ sprite('duo',-88,114,208,194,'actor')
+ }
+}
+sheets.props=[1536,1024]
+Object.assign(atlas,{crt:['props',90,6,597,559],pile:['props',891,38,541,526],snack:['props',52,600,680,400],scrap:['props',785,661,715,279]})
+sheets.muscle=[1254,1254]
+for(let i=0;i<35;i++)atlas['card'+(25+i)]=['muscle',i%6*209+4,Math.floor(i/6)*209+4,201,201]
+sheets.letters=[1536,1024]
+const lettering=['Play','Boss Run','Collection','Options','Exit','Start!','End Turn','Boss Select','Card Collection','Build Deck','Keep','Mulligan']
+lettering.forEach((name,i)=>{
+ const y=[26,212,399,570,728,870,1015],row=i>>1
+ atlas[name]=['letters',i%2?770:28,y[row],738,y[row+1]-y[row]-2]
+})
+function inkLabel(el,name){
+ el.style.cssText+=';'+paint(name)
+ el.classList.add('lettered')
+ el.setAttribute('aria-label',name)
+ return el
+}
+for(let k of ['den','ring','warden','lab','witch','outpost'])sheets[k]=[1672,941]
+// Intro comic panels, one per story beat.
+for(const n of [1,2,3,4]){sheets['story'+n]=[1280,720];atlas['story'+n]=['story'+n,0,0,1280,720]}
+sheets['ad-frame']=[1280,720]
+atlas.adframe=['ad-frame',0,0,1280,720]
+// Match-3 tokens, keyed from art-source/match-tokens-v1.png by scripts flow.
+sheets.matchtokens=[2048,768]
+;[[43,232,386,354],[454,214,379,360],[877,184,311,416],[1247,215,368,370],[1650,214,371,350]]
+ .forEach((r,i)=>atlas['token'+i]=['matchtokens',r[0],r[1],r[2],r[3]])
+// Dice faces 1..6, keyed from art-source/dice-v1.png.
+sheets.dice=[2032,774]
+;[[47,256,275,294],[379,255,275,294],[712,255,275,294],[1045,254,276,295],[1380,254,274,295],[1713,254,275,294]]
+ .forEach((r,i)=>atlas['die'+i]=['dice',r[0],r[1],r[2],r[3]])
+// Suddenly Chess: player pawn, rival pawn, board tile.
+sheets.chess=[2103,748]
+atlas.pawn0=['chess',164,134,388,526]
+atlas.pawn1=['chess',815,133,389,526]
+atlas.cell0=['chess',1447,155,512,485]
+// Dance or Die: four hand-inked beat arrows, left/up/down/right.
+sheets['beat-arrows']=[1983,793]
+;[[43,238,451,369],[579,169,379,453],[1041,192,372,446],[1495,225,448,377]]
+ .forEach((r,i)=>atlas['beat'+i]=['beat-arrows',r[0],r[1],r[2],r[3]])
+// Panel headers: hand-lettered banners that replace the Impact .title text.
+sheets['panel-heads']=[1536,1024]
+;[['Paused',36,38,677,200],['Options',827,39,659,194],['Pickone',49,301,676,191],['Youwin',813,253,690,255],
+  ['WrongChannel',32,543,703,204],['RealityBreakers',806,536,704,202],['CommercialBreak',28,791,708,196],
+  ['Cutonecard',800,791,707,199]]
+ .forEach(([k,x,y,w,h])=>atlas['head'+k]=['panel-heads',x,y,w,h])
+sheets['panel-heads2']=[1536,1024]
+;[['Youlose',191,27,1154,309],['Draw',183,368,1170,291],['Offtheair',167,700,1208,303]]
+ .forEach(([k,x,y,w,h])=>atlas['head'+k]=['panel-heads2',x,y,w,h])
+sheets.annex=[1182,1330]
+atlas.office=['annex',0,0,1182,663]
+atlas.factory=['annex',0,668,1182,662]
+
+// Second hand-inked lettering sheet, generated for the panel buttons.
+// Rects come from scripts/build-plaques.py so the atlas always matches the art.
+sheets.letters2a=[1536,1024]
+sheets.letters2b=[1536,1024]
+sheets.letters2d=[1536,1024]
+sheets.letters2e=[1536,1024]
+Object.assign(atlas,{
+ Resume:['letters2a',54,54,688,228],Options:['letters2a',798,54,688,224],
+ 'How to play':['letters2a',50,306,688,220],'Main menu':['letters2a',794,302,692,216],
+ Back:['letters2a',54,546,684,216],Cancel:['letters2a',794,550,692,212],
+ Switch:['letters2a',54,786,684,208],'Got it':['letters2a',794,786,692,204],
+ Shuffle:['letters2b',46,54,700,224],Deal:['letters2b',790,54,700,224],
+ Skip:['letters2b',46,306,700,212],'End run':['letters2b',790,306,700,212],
+ 'Claim reward':['letters2b',46,550,700,208],Prev:['letters2b',794,550,696,212],
+ Next:['letters2b',46,786,700,208],'Save deck':['letters2b',790,786,700,208],
+ All:['letters2d',46,54,700,228],Units:['letters2d',794,54,692,228],
+ Actions:['letters2d',46,310,700,212],Reality:['letters2d',790,306,700,216],
+ Rules:['letters2d',50,546,696,216],Deck:['letters2d',794,550,692,212],
+ 'Auto build':['letters2d',50,786,696,208],Clear:['letters2d',790,786,700,208],
+ 'Muscle Club':['letters2e',50,50,696,232],Pause:['letters2e',794,54,696,228],
+ Rematch:['letters2e',50,306,696,220],'Pick a fight':['letters2e',790,306,700,220],
+ 'Tune back in':['letters2e',50,546,696,216],'Skip intro':['letters2e',794,550,696,216],
+ Reset:['letters2e',50,786,696,212],'Heal 2':['letters2e',790,786,700,212]
+})
+lettering.push(...Object.keys(atlas).filter(k=>['letters2a','letters2b','letters2d','letters2e'].includes(atlas[k][0]))
+  .map(k=>k))

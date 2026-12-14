@@ -1,0 +1,137 @@
+# What the Deck?!
+
+![Battle screen](docs/screenshots/battle.jpg)
+
+A grubby little card game about a dog, a rabbit and a world that broke. Play cards, start a fight, accidentally start a date, and let a single die roll decide who owns the ruins.
+
+Browser build, no install, no account, no runtime AI service. Everything is drawn from hand-inked raster art that ships with the game.
+
+**[Play it locally](#run-it)** · [Card list](Game_Design.md) · [Art acceptance notes](VISUAL.md) · [Rules QA](QA.md) · [Open work](TODO.md)
+
+---
+
+## What it is
+
+A single-player deck duel. You start with 30 HP and 3 energy a turn, spend energy on cards, and win by clearing the rival's table and then hitting their heart. Some cards are *Reality Breakers*: play one and the duel stops being a card game, because the two of you now have to settle it with dice, a match-three board, a rhythm round, a pawn duel or a three-part negotiation.
+
+Eight rooms, eight sets of themed cards. Each house has its own five-card spread plus three extra cards built from that house's props, so the wrestler fights with submission holds and ring ropes, the leather room fights with gags and keys, the laboratory fights with petri dishes and containment breaches.
+
+| | |
+|---|---|
+| ![Main menu](docs/screenshots/menu.jpg) | ![Opening comic](docs/screenshots/intro.jpg) |
+| The menu, hand-lettered and hand-inked | The opening is a seven-page comic, not a wall of text |
+
+## The rooms
+
+Every rival gets their own room art, their own table, their own props and their own themed cards. Nothing is a reskin: the light, the wallpaper, the junk on the floor and the shape of the table all change.
+
+### El Campeón — the ring
+
+![El Campeón's room](docs/screenshots/boss-0.jpg)
+
+Ropes, turnbuckles and a pitted canvas. His hand is full of holds.
+
+### The Warden — the block
+
+![The Warden's room](docs/screenshots/boss-1.jpg)
+
+Bars, brick and a desk lamp. His cards are paperwork and keys.
+
+### Dr. Ozymandus — the laboratory
+
+![Dr. Ozymandus's room](docs/screenshots/boss-2.jpg)
+
+Specimen jars, caution stripes, a bench of glassware that should not be glowing.
+
+### Madame Agatha — the parlour
+
+![Madame Agatha's room](docs/screenshots/boss-3.jpg)
+
+Candles, a stuffed raven, doilies. She cheats, and the room agrees with her.
+
+### The Executive — the boardroom
+
+![The Executive's room](docs/screenshots/boss-4.jpg)
+
+A leather chair, a city at dusk and a monthly target. His cards are memos with teeth.
+
+### The Experiment — the factory
+
+![The Experiment's room](docs/screenshots/boss-5.jpg)
+
+Vats, pipework and green light. The table is bolted to the floor.
+
+### The Prophet — the outpost
+
+![The Prophet's room](docs/screenshots/boss-6.jpg)
+
+Dust, dead neon and a signal from somewhere that stopped broadcasting years ago.
+
+## Collection and deck building
+
+![Collection](docs/screenshots/collection.jpg)
+
+118 cards in the collection at the moment, five per page row, filterable. The build screen keeps a live deck list beside the grid:
+
+![Build deck](docs/screenshots/build-deck.jpg)
+
+## Reality Breakers
+
+![Match three](docs/screenshots/match-three.jpg)
+
+Playing a Reality card turns the duel into something else. The card decides which game; you still have to win it.
+
+| | | |
+|---|---|---|
+| ![Dice](docs/screenshots/dice.jpg) | ![Rhythm](docs/screenshots/rhythm.jpg) | ![Chess](docs/screenshots/chess.jpg) |
+| Nice Dice, Bro! — reroll two dice, highest sum hits | Dance or Die — keep twelve bars | Suddenly Chess — a nine-square pawn duel |
+
+![Commercial break](docs/screenshots/commercial-break.jpg)
+
+Occasionally the game is interrupted by a commercial for a meat product. You may take the healing or the card, not both.
+
+## Run it
+
+No build step, no dependencies, no bundler. The game is plain HTML, CSS and classic scripts.
+
+```sh
+# from this folder, any static server works
+python -m http.server 8099
+# then open http://127.0.0.1:8099/
+```
+
+Opening `index.html` by double-clicking also works in most browsers, but a local server is what the screenshots were taken with.
+
+**Controls.** Mouse or keyboard. `Tab` moves focus, `Enter` chooses, `Esc` pauses. The end-turn key is configurable in Options. Progress lives in `localStorage` and the Options panel can export it as JSON.
+
+## Checks
+
+```sh
+node tests.js              # rules: 26 checks, no dependencies
+node scripts/harness.mjs   # atlas geometry, asset existence, TODO progress
+```
+
+`tests.js` runs a thousand seeded matches per configuration, checks that replays are identical, that cards are neither created nor lost, that every card is playable and that challenges settle exactly once. `scripts/harness.mjs` evaluates `art.js` for real and fails if an atlas entry points at a missing PNG, if a rect falls outside its sheet, or if a hand-drawn label was never wired into the atlas.
+
+## Art pipeline
+
+Every asset is a raster image generated for this project, then cut, never drawn in code. `art-source/` holds the generated sheets, `assets/` holds the crops, and `art.js` maps name → sheet → rect. Two helper scripts do the machine work:
+
+```sh
+python scripts/build-plaques.py   # find each plaque inside a lettering sheet
+python scripts/key-plaques.py     # key the flat backdrop out to real transparency
+```
+
+There is no Canvas, SVG, CSS illustration or icon font in the running game. Numbers, names and rule text are live glyphs because they have to change; everything fixed is an image.
+
+## State of the build
+
+This is a complete, playable run from the main menu to the final rival, with saves, rewards, deck building and eight rooms. It is **not** a finished commercial release, and the honest gaps are listed in [TODO.md](TODO.md): the card pool is about half the size the design sheet calls for, the card-removal screen is still plain text buttons, the result screen does not yet report damage or turn counts, and the whole thing has not been through a full human playtest.
+
+![Result](docs/screenshots/result.jpg)
+
+## Credits
+
+Original concept, art direction and design: Noah (NoahIsARider). Implementation and asset production: built with AI assistance.
+
+Licence: all rights reserved, no redistribution of the art assets.

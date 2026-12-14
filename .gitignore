@@ -1,0 +1,7 @@
+# generated sheets and working screenshots stay local
+art-source/
+review/
+*.pdf
+.tmp/
+node_modules/
+dist/
