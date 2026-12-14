@@ -38,7 +38,11 @@ function arena(i){
  // waist has to land on that line or the bust reads as pasted onto the table.
  const cell=atlas['boss'+b],W=Math.round(220*cell[3]/cell[4])
  const room=['den','ring','warden','lab','witch','office','factory','outpost'][b+1]
- const front=ROOM_FRONT[room],FEET=(front?front[0]:200)+44,H=220
+ // The portraits are busts that end in a straight cut. Sit that cut ON the
+ // table's far edge with a few px of overlap, instead of sinking the figure
+ // below the edge: sinking it sliced whatever he holds over the table.
+ const covered=['ring','lab','witch','outpost'].includes(room)
+ const FEET=(covered?ROOM_FRONT.edge:200)+4,H=184
  const rival=spriteFit('boss'+b,622-W,FEET-H,W,H,'actor '+(b===4||b===5?'flip':''),'contain')
  // The rival's line used to sit permanently over his head. Show it on hover or
  // focus instead, so the portrait is never covered.
@@ -50,7 +54,7 @@ function arena(i){
  rival.setAttribute('aria-label',(names[b]||'Rival')+': '+lines[b])
  rival.onmouseenter=rival.onfocus=()=>{talk.hidden=false;talk.style.display='block'}
  rival.onmouseleave=rival.onblur=()=>{talk.hidden=true;talk.style.display='none'}
- if(front)sprite(room+'-front',0,front[0],640,360-front[0])
+ if(covered)sprite(room+'-front',ROOM_FRONT.x0,ROOM_FRONT.edge,640-ROOM_FRONT.x0,360-ROOM_FRONT.edge)
  sprite('duo',-46,117,165,184,'actor')
  }
 }
@@ -74,8 +78,11 @@ for(let k of ['den','ring','warden','lab','witch','outpost'])sheets[k]=[1672,941
 // The four rooms whose table edge used to cut the rival's waist in open air now
 // ship a second layer: everything in front of a seated player, drawn on top of
 // the rival so he is genuinely behind the table instead of pasted onto it.
-const ROOM_FRONT={ring:[176,481],lab:[200,418],witch:[202,413],outpost:[182,465]}
-for(const k in ROOM_FRONT){sheets[k+'-front']=[1672,ROOM_FRONT[k][1]]}
+// Foreground patch for the rival's side of the table. It is pixel-identical to
+// the room, so it is invisible except where it covers him; it starts to the LEFT
+// of his silhouette so the only seam is his own outline against the table.
+const ROOM_FRONT={edge:190,x0:400,xs:1045,ys:497}
+for(const k of ['ring','lab','witch','outpost'])sheets[k+'-front']=[1672-ROOM_FRONT.xs,941-ROOM_FRONT.ys]
 // Intro comic panels, one per story beat.
 for(const n of [1,2,3,4]){sheets['story'+n]=[1280,720];atlas['story'+n]=['story'+n,0,0,1280,720]}
 sheets['ad-frame']=[1280,720]
