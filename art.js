@@ -29,20 +29,22 @@ function spriteFit(name,x,y,w,h,c='',fit='cover'){let a=box(x,y,w,h,'art '+c);a.
 function plank(x,y,w,h,t,f,gold=false){let a=btn(x,y,w,h,t,f,'plank');let key=t.replace(/^[^A-Za-z]+/,'');if(lettering.includes(key))return inkLabel(a,key);a.style.cssText+=';'+paint(gold?'yellow':'rose');return a}
 function arena(i){
  const b=i?m.boss:-1
- sprite(['den','ring','warden','lab','witch','office','factory','outpost'][b+1],0,0,640,360)
+ const roomName=['den','ring','warden','lab','witch','office','factory','outpost'][b+1]
+ // Four rooms ship as two plates: the room with no table at all, and the table
+ // alone on transparency. The rival is drawn between them, so the oval edge -
+ // not a straight patch - is what hides him.
+ const split=['ring','lab','witch','outpost'].includes(roomName)
+ sprite(split?roomName+'-bg':roomName,0,0,640,360)
  if(!i){sprite('dog',6,1,195,165,'actor');sprite('rabbit',455,-6,162,168,'actor')}
  else{
  // Same apparent height for every rival: the box takes the source cell's own
  // aspect, so contain fills it exactly and nothing is cropped off the top.
  // Each room puts its table's far edge at a different height, so the rival's
  // waist has to land on that line or the bust reads as pasted onto the table.
- const cell=atlas['boss'+b],W=Math.round(220*cell[3]/cell[4])
- const room=['den','ring','warden','lab','witch','office','factory','outpost'][b+1]
- // The portraits are busts that end in a straight cut. Sit that cut ON the
- // table's far edge with a few px of overlap, instead of sinking the figure
- // below the edge: sinking it sliced whatever he holds over the table.
- const covered=['ring','lab','witch','outpost'].includes(room)
- const FEET=(covered?ROOM_FRONT.edge:200)+4,H=184
+ const cell=atlas['boss'+b],W=Math.round(184*cell[3]/cell[4])
+ // The portraits are busts ending in a straight cut; that cut sits on the
+ // table's far edge with 4px of overlap so the seam never shows.
+ const TABLE_EDGE=186,FEET=(split?TABLE_EDGE:200)+4,H=184
  const rival=spriteFit('boss'+b,622-W,FEET-H,W,H,'actor '+(b===4||b===5?'flip':''),'contain')
  // The rival's line used to sit permanently over his head. Show it on hover or
  // focus instead, so the portrait is never covered.
@@ -54,7 +56,12 @@ function arena(i){
  rival.setAttribute('aria-label',(names[b]||'Rival')+': '+lines[b])
  rival.onmouseenter=rival.onfocus=()=>{talk.hidden=false;talk.style.display='block'}
  rival.onmouseleave=rival.onblur=()=>{talk.hidden=true;talk.style.display='none'}
- if(covered)sprite(room+'-front',ROOM_FRONT.x0,ROOM_FRONT.edge,640-ROOM_FRONT.x0,360-ROOM_FRONT.edge)
+ if(split){
+  // the table plate is wider than the frame and runs off the bottom, so only
+  // its oval far edge is visible above the cards
+  const ts=sheets[roomName+'-table'],tw=760,th=Math.round(tw*ts[1]/ts[0])
+  sprite(roomName+'-table',Math.round((640-tw)/2),TABLE_EDGE,tw,th)
+ }
  sprite('duo',-46,117,165,184,'actor')
  }
 }
@@ -81,8 +88,8 @@ for(let k of ['den','ring','warden','lab','witch','outpost'])sheets[k]=[1672,941
 // Foreground patch for the rival's side of the table. It is pixel-identical to
 // the room, so it is invisible except where it covers him; it starts to the LEFT
 // of his silhouette so the only seam is his own outline against the table.
-const ROOM_FRONT={edge:190,x0:400,xs:1045,ys:497}
-for(const k of ['ring','lab','witch','outpost'])sheets[k+'-front']=[1672-ROOM_FRONT.xs,941-ROOM_FRONT.ys]
+const TABLE_PLATES={ring:[1672,729],lab:[1672,636],witch:[1672,762],outpost:[1774,603]}
+for(const k in TABLE_PLATES){sheets[k+'-table']=TABLE_PLATES[k];sheets[k+'-bg']=[1672,941]}
 // Intro comic panels, one per story beat.
 for(const n of [1,2,3,4]){sheets['story'+n]=[1280,720];atlas['story'+n]=['story'+n,0,0,1280,720]}
 sheets['ad-frame']=[1280,720]
