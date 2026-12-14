@@ -356,7 +356,7 @@ function mode(){
   paper(185,150,270,31,'First to two  /  Round '+(g.n+1)+' of 5')
   ;['Rock','Paper','Scissors'].forEach((t,i)=>{
    const a=btn(150+i*118,182,114,128,'',()=>go(i),'')
-   a.innerHTML='<span class="art" style="width:100%;height:100%;'+paint('rps'+i,114,104,'contain')+'"></span>'
+   a.innerHTML='<span class="art" style="display:block;margin:0 auto;width:92px;height:84px;overflow:hidden;'+paint('rps'+i,92,84,'contain')+'"></span>'
     +'<span style="position:absolute;left:0;right:0;bottom:2px;text-align:center;font:italic 12px Impact;letter-spacing:1px;color:#f3e2c1;text-shadow:0 1px 2px #000">'+t+'</span>'
    a.style.cssText+=';background:none;background-color:transparent;border:0;box-shadow:none'
    a.setAttribute('aria-label',t)
