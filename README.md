@@ -126,7 +126,9 @@ There is no Canvas, SVG, CSS illustration or icon font in the running game. Numb
 
 ## State of the build
 
-This is a complete, playable run from the main menu to the final rival, with saves, rewards, deck building and eight rooms. It is **not** a finished commercial release, and the honest gaps are listed in [TODO.md](TODO.md): the card pool is about half the size the design sheet calls for, the card-removal screen is still plain text buttons, the result screen does not yet report damage or turn counts, and the whole thing has not been through a full human playtest.
+This is the demo release: a complete, playable run from the main menu to the final rival, with saves, rewards, deck building and eight rooms. The paid version will add the rest of the card pool, the card-removal and result screens, and more content on top of this build.
+
+What is not here yet is listed in [TODO.md](TODO.md) honestly: the card pool is about half the size the design sheet calls for, the card-removal screen is still plain text buttons, the result screen does not report damage or turn counts, and the build has not had a full human playtest.
 
 ![Result](docs/screenshots/result.jpg)
 

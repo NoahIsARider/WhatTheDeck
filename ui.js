@@ -104,6 +104,7 @@ function story(){
  const cap=box(18+i%2*7,340-th,tw,th,'caption',
   '<span class=pnum>Page '+(i+1)+' of 7</span><p>'+intro[i]+'</p>')
  cap.style.cssText+=';width:'+tw+'px;height:'+th+'px;transform:rotate('+(i%2?-1.6:1.1)+'deg)'
+   +';background-image:url(assets/paper-aged.png);background-size:100% 100%;background-repeat:no-repeat;background-color:transparent'
  function next(n){run.intro=n;save();if(n<7)story();else{boss=1;select()}}
  plank(486,252,136,26,'Skip intro',()=>next(7))
  if(i)plank(492,288,124,25,'Back',()=>next(i-1))
