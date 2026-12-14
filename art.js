@@ -30,10 +30,13 @@ function plank(x,y,w,h,t,f,gold=false){let a=btn(x,y,w,h,t,f,'plank');let key=t.
 function arena(i){
  const b=i?m.boss:-1
  const roomName=['den','ring','warden','lab','witch','office','factory','outpost'][b+1]
+ // A room ships three layers cut from its concept sheet (background, rival,
+ // table). When all three exist the room is composited instead of drawn flat.
+ const three=SHEETS3[roomName]
  // Four rooms ship as two plates: the room with no table at all, and the table
  // alone on transparency. The rival is drawn between them, so the oval edge -
  // not a straight patch - is what hides him.
- const split=['ring','lab','witch','outpost'].includes(roomName)
+ const split=!!three
  sprite(split?roomName+'-bg':roomName,0,0,640,360)
  if(!i){sprite('dog',6,1,195,165,'actor');sprite('rabbit',455,-6,162,168,'actor')}
  else{
@@ -44,8 +47,31 @@ function arena(i){
  const cell=atlas['boss'+b],W=Math.round(184*cell[3]/cell[4])
  // The portraits are busts ending in a straight cut; that cut sits on the
  // table's far edge with 4px of overlap so the seam never shows.
- const TABLE_EDGE=186,FEET=(split?TABLE_EDGE:200)+4,H=184
- const rival=spriteFit('boss'+b,622-W,FEET-H,W,H,'actor '+(b===4||b===5?'flip':''),'contain')
+ const TABLE_EDGE=112,H=184
+ // The rim is an ellipse, so no straight cut can meet it on both sides: a
+ // horizontal cut floats him above the far side and leaves a hole under his
+ // arm on the near side. He is drawn down to 240 and masked along the rim's
+ // own curve instead, so the silhouette follows the table.
+ // Seat line = lowest rim point inside his span, so the plate always covers his
+ // bottom edge; his head then lands where the concept sheet puts it.
+ const SEAT={ring:203,lab:185,witch:200,outpost:180}
+ const FEET=split?SEAT[roomName]:204
+ // The portraits are cropped tight to their subject, so the art's own right
+ // edge lands inside the frame and slices the cape. Let him bleed 26px past
+ // the screen edge instead: the crop is then off-frame and reads as a figure
+ // standing at the edge of the shot.
+ let rival
+ if(three){
+  // size and placement read straight off the approved composite
+   // per-room size and seat offset, tuned against each concept sheet
+  const HS={ring:[158,5],witch:[158,5],lab:[176,22],outpost:[158,14],warden:[158,28]}[roomName]||[158,5]
+  const sh=HS[0],sw=Math.round(sh*three[1][0]/three[1][1])
+  rival=spriteFit(roomName+'-hero',(roomName==='witch'?640:652)-sw,HS[1],sw,sh,'actor')
+ }else{
+  rival=spriteFit('boss'+b,666-W,FEET-H,W,H,'actor '+(b===4||b===5?'flip':''),'contain')
+ }
+ // No mask: he is drawn 70px past the table edge and the table plate, which is
+ // composited in front of him, hides that overlap along its own silhouette.
  // The rival's line used to sit permanently over his head. Show it on hover or
  // focus instead, so the portrait is never covered.
  const talk=box(193,38,174,60,'speech',lines[b])
@@ -57,10 +83,9 @@ function arena(i){
  rival.onmouseenter=rival.onfocus=()=>{talk.hidden=false;talk.style.display='block'}
  rival.onmouseleave=rival.onblur=()=>{talk.hidden=true;talk.style.display='none'}
  if(split){
-  // the table plate is wider than the frame and runs off the bottom, so only
-  // its oval far edge is visible above the cards
-  const ts=sheets[roomName+'-table'],tw=760,th=Math.round(tw*ts[1]/ts[0])
-  sprite(roomName+'-table',Math.round((640-tw)/2),TABLE_EDGE,tw,th)
+  // far edge at 138, wide enough to span the frame, running off the bottom
+  const ar=three[2][0]/three[2][1],tw=Math.max(700,Math.round(242*ar))
+  sprite(roomName+'-table',Math.round((640-tw)/2),138,tw,Math.round(tw/ar))
  }
  sprite('duo',-46,117,165,184,'actor')
  }
@@ -90,6 +115,19 @@ for(let k of ['den','ring','warden','lab','witch','outpost'])sheets[k]=[1672,941
 // of his silhouette so the only seam is his own outline against the table.
 const TABLE_PLATES={ring:[1672,729],lab:[1672,636],witch:[1672,762],outpost:[1774,603]}
 for(const k in TABLE_PLATES){sheets[k+'-table']=TABLE_PLATES[k];sheets[k+'-bg']=[1672,941]}
+// Seated figures generated for the room: torso runs past the bottom edge, so the
+// table plate can hide it at the rim without any seam or mask.
+// Three layers per room, each cut from that room's own concept sheet.
+const SHEETS3={
+ ring:[null,[1113,925],[1670,514]],
+ witch:[null,[1191,1086],[1670,553]], lab:[null,[1009,1065],[1671,511]],
+ outpost:[null,[1417,992],[1670,523]],
+ warden:[null,[1214,1086],[1671,520]],
+}
+for(const k in SHEETS3){
+ const [,hero,table]=SHEETS3[k]
+ sheets[k+'-bg']=[1672,941]; sheets[k+'-hero']=hero; sheets[k+'-table']=table
+}
 // Intro comic panels, one per story beat.
 for(const n of [1,2,3,4]){sheets['story'+n]=[1280,720];atlas['story'+n]=['story'+n,0,0,1280,720]}
 sheets['ad-frame']=[1280,720]
