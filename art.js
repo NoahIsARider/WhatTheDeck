@@ -32,8 +32,20 @@ function arena(i){
  sprite(['den','ring','warden','lab','witch','office','factory','outpost'][b+1],0,0,640,360)
  if(!i){sprite('dog',6,1,195,165,'actor');sprite('rabbit',455,-6,162,168,'actor')}
  else{
- const w=[247,253,231,252,229,235,282][b]
- spriteFit('boss'+b,627-w,11,w,180,'actor '+(b===4||b===5?'flip':''))
+ // Same apparent height for every rival: the box takes the source cell's own
+ // aspect, so contain fills it exactly and nothing is cropped off the top.
+ const cell=atlas['boss'+b],H=180,W=Math.round(H*cell[3]/cell[4]),FEET=200
+ const rival=spriteFit('boss'+b,622-W,FEET-H,W,H,'actor '+(b===4||b===5?'flip':''),'contain')
+ // The rival's line used to sit permanently over his head. Show it on hover or
+ // focus instead, so the portrait is never covered.
+ const talk=box(452,34,180,54,'speech',lines[b])
+ // .speech has its own display, so the hidden attribute alone does not hide it
+ talk.style.cssText+=';'+paint('scrap')+';display:none'
+ talk.hidden=true
+ rival.style.cursor='pointer';rival.tabIndex=0
+ rival.setAttribute('aria-label',(names[b]||'Rival')+': '+lines[b])
+ rival.onmouseenter=rival.onfocus=()=>{talk.hidden=false;talk.style.display='block'}
+ rival.onmouseleave=rival.onblur=()=>{talk.hidden=true;talk.style.display='none'}
  sprite('duo',-88,114,208,194,'actor')
  }
 }

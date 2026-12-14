@@ -1,10 +1,12 @@
-Screenshot pass. Nothing about the rules changed; this release fixes the art that the previous build shipped without.
+A browser card duel: eight themed rooms, 118 cards and five Reality Breaker mini-games. Plain HTML/CSS/JS, no build step, no dependencies.
 
-**Since v0.9.0**
+**Included**
 
-- YOU LOSE, DRAW and OFF THE AIR hand-lettered banners, so no result or quit panel falls back to system text
-- every screen in the README re-shot from the current build; the old shots still showed the card cost badge hidden behind the name plate, which was already fixed in code
-- atlas now 164 entries over 33 sheets, all rects verified inside their sheets
+- Eight rooms, each with its own art, table and themed card spread, one per rival
+- 118 cards, deck building, collection browser with filters
+- Five Reality Breaker mini-games: match-three, dice, rhythm, pawn duel, negotiation
+- Seven-page opening comic, per-room props and themed hands
+- Options with save export/import, configurable end-turn key
 
 **Run it**
 
@@ -13,12 +15,12 @@ python -m http.server 8099
 # open http://127.0.0.1:8099/
 ```
 
-The zip contains the whole game, art included. No build step, no dependencies.
+The zip contains the whole game, art included.
 
 **Checks**
 
-`node tests.js` → 26 checks passed. `node scripts/harness.mjs` → atlas, asset and TODO integrity.
+`node tests.js` → 26 checks passed. `node scripts/harness.mjs` → 164 atlas entries over 33 sheets, all rects inside their sheets.
 
 **Known gaps**
 
-Card pool is roughly half the design sheet, the card-removal screen is still plain text, the result screen does not report damage or turn counts, and the build has not had a full human playtest. See TODO.md.
+Card pool is roughly half the size of the design sheet, the card-removal screen is still plain text, the result screen does not report damage or turn counts, and the build has not had a full human playtest. See TODO.md.

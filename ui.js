@@ -109,7 +109,9 @@ function select(){
  let a=btn(x,y,90,100,'<span style="'+paint('boss'+i)+'"></span><b>'+names[i]+'</b>',()=>{boss=i;select()},'face '+(i===boss?'on':''),names[i])
  a.disabled=!available().includes(i);a.style.transform='rotate('+(i%2?2:-3)+'deg)'
  }
- box(453,24,173,269,'poster');spriteFit('boss'+boss,451,27,176,141,boss===4||boss===5?'flip':'')
+ box(453,24,173,269,'poster')
+ {const c=atlas['boss'+boss],ar=c[3]/c[4],hh=Math.min(141,168/ar),hw=Math.round(hh*ar)
+  spriteFit('boss'+boss,453+Math.round((173-hw)/2),27+Math.round((141-hh)/2),hw,Math.round(hh),boss===4||boss===5?'flip':'','contain')}
  box(456,149,168,27,'tag gold',names[boss]).style.transform='rotate(-4deg)'
  box(456,181,167,52,'hint',lines[boss]);box(460,238,159,19,'tag pink small','Difficulty    '+['★★','★','★★★','★','★★','★★','★★★'][boss])
  box(460,263,159,22,'tag ink small','Reward  /  Pick one of three')
@@ -186,10 +188,6 @@ function battle(){
  if(m.boss<0)sprite('pile',-9,242,89,82)
  let info=box(175,61,177,51,'hint hoverinfo','')
  info.hidden=true
- if(m.boss>=0){
- const talk=box(546,4,86,68,'speech',lines[m.boss])
- talk.style.cssText+=';'+paint('scrap')
- }
  if(m.note){info.hidden=false;info.innerText=m.note}
  let rules=[14,15,17,18].filter(active).map(i=>cards[i].name)
  box(452,104,178,16,'hint','Round '+(1+(m.t>>1))+' / '+(rules.join(' + ')||'Normal rules'))
