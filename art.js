@@ -36,11 +36,10 @@ function arena(i){
  // aspect, so contain fills it exactly and nothing is cropped off the top.
  // Each room puts its table's far edge at a different height, so the rival's
  // waist has to land on that line or the bust reads as pasted onto the table.
- const cell=atlas['boss'+b],H=180,W=Math.round(H*cell[3]/cell[4])
- const FEET=[196,200,186,192,204,200,200,208][b]
+ const cell=atlas['boss'+b],W=Math.round(220*cell[3]/cell[4])
+ const room=['den','ring','warden','lab','witch','office','factory','outpost'][b+1]
+ const front=ROOM_FRONT[room],FEET=(front?front[0]:200)+44,H=220
  const rival=spriteFit('boss'+b,622-W,FEET-H,W,H,'actor '+(b===4||b===5?'flip':''),'contain')
- // feather the cut-out waist so the hard edge never shows against the table
- rival.style.cssText+=';-webkit-mask-image:linear-gradient(to bottom,#000 74%,transparent 99%);mask-image:linear-gradient(to bottom,#000 74%,transparent 99%)'
  // The rival's line used to sit permanently over his head. Show it on hover or
  // focus instead, so the portrait is never covered.
  const talk=box(193,38,174,60,'speech',lines[b])
@@ -51,6 +50,7 @@ function arena(i){
  rival.setAttribute('aria-label',(names[b]||'Rival')+': '+lines[b])
  rival.onmouseenter=rival.onfocus=()=>{talk.hidden=false;talk.style.display='block'}
  rival.onmouseleave=rival.onblur=()=>{talk.hidden=true;talk.style.display='none'}
+ if(front)sprite(room+'-front',0,front[0],640,360-front[0])
  sprite('duo',-46,117,165,184,'actor')
  }
 }
@@ -71,6 +71,11 @@ function inkLabel(el,name){
  return el
 }
 for(let k of ['den','ring','warden','lab','witch','outpost'])sheets[k]=[1672,941]
+// The four rooms whose table edge used to cut the rival's waist in open air now
+// ship a second layer: everything in front of a seated player, drawn on top of
+// the rival so he is genuinely behind the table instead of pasted onto it.
+const ROOM_FRONT={ring:[176,481],lab:[200,418],witch:[202,413],outpost:[182,465]}
+for(const k in ROOM_FRONT){sheets[k+'-front']=[1672,ROOM_FRONT[k][1]]}
 // Intro comic panels, one per story beat.
 for(const n of [1,2,3,4]){sheets['story'+n]=[1280,720];atlas['story'+n]=['story'+n,0,0,1280,720]}
 sheets['ad-frame']=[1280,720]
