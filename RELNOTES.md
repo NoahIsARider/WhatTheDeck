@@ -15,7 +15,12 @@ Demo build. A complete, playable run from the main menu to the final rival. The 
 - the default duel's dog and rabbit are smaller, and the dog and rabbit are drawn in front of the boss select panel
 - comic captions sit on generated white torn paper with ink smudges and cracks
 
-**Run it**
+**Downloads**
+
+- `WhatTheDeck-1.0.0-portable.exe` — Windows, single file, double-click, nothing to install
+- `WhatTheDeck-v1.0.0-demo.zip` — the same build as a plain web folder (`python -m http.server 8099`)
+
+**Run it (web build)**
 
 ```sh
 python -m http.server 8099
