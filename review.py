@@ -18,6 +18,15 @@ with sync_playwright() as pw:
  p.evaluate('beginMatch(-1)');shot('duel')
  for i in range(7):
   p.evaluate('beginMatch('+str(i)+')');shot('rival'+str(i))
+  click('Keep')
+  p.locator('.card').nth(2).click()
+  p.get_by_role('button',name='Switch',exact=True).click()
+  click('Let’s go!')
+  shot('mode'+str(i))
+  for step in range(8):
+   if p.evaluate("m.phase==='score'"):break
+   p.evaluate("act(0);refresh()")
+  assert p.evaluate("m.phase==='score'")
  p.evaluate("challenge(10);m.phase='game';refresh()");shot('match')
  for i in range(9,14):
   p.evaluate('challenge('+str(i)+');refresh()')
@@ -51,4 +60,6 @@ with sync_playwright() as pw:
  click('Credits')
  print('Campaign, saves and five challenge UIs passed')
  b.close()
+
+
 

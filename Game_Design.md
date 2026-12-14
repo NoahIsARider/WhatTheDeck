@@ -229,3 +229,8 @@ Proposed targets: at least 80% of 15–20 testers understand the first switch wi
 ## Decision requested
 
 Approve a bounded vertical slice, art direction and prototype staffing. Validate title availability, content rating, commercial art rights and market positioning before public release. No implementation, external market validation or independent reviewer sign-off has yet occurred.
+## Rights and reuse
+
+禁止抄袭。未经权利人事先书面授权，禁止将本项目或其中的素材、代码及其他内容用于商业用途或盈利。详见 [权利声明](RIGHTS.md)。
+
+All rights reserved. Plagiarism and unauthorized commercial use or monetization are prohibited. See [Rights notice](RIGHTS.md).

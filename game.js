@@ -42,12 +42,12 @@ add('Wrong Channel',3,'Pick one of two challenges.')
  }
  add(n,c,['Rush','Draw one on death.','Heal 1 at turn end.','Hit rival for 1 on entry.','Heal 2 on entry.','Rush'][a],c+(a===5?1:0),a===5?Math.max(1,c-1):a===0?c:c+1+(i%2))
 })
-const starter=[0,1,2,3,4,21,22,24,5,6,7,8,9,10,11,12,13,14,15,16,25,30,52,53,0,1,3,21,57,59]
+const starter=[0,1,2,3,4,21,22,24,5,6,7,8,9,10,11,12,13,14,95,96,25,30,52,53,0,1,3,21,57,59]
 let m
 function rand(n){m.seed=(Math.imul(m.seed,1664525)+1013904223)>>>0;return Math.floor(m.seed/4294967296*n)}
 function mix(a){a=[...a];for(let i=a.length-1;i;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function start(deck,boss,seed){
- m={seed,boss,t:0,until:{},cool:0,p:[],phase:'deal',log:[]}
+ m={seed,boss,t:0,until:{},cool:0,p:[],phase:'deal',log:[],hits:[0,0]}
  const themed=boss>=0&&typeof houseHand==='function'
  for(let d of [deck,themed?bossDeck(boss):starter]){
    let pool=mix(d)
@@ -66,12 +66,21 @@ function mulligan(){
  m.phase='play'
 }
 function active(id){return m.until[id]>m.t}
+function loseHp(target,amount){
+ const side=m.p.indexOf(target)
+ if(side>=0&&amount>0){
+   // Count only HP actually lost (fatigue included), not overkill or healing.
+   m.hits??=[0,0]
+   m.hits[side]+=Math.min(Math.max(0,target.hp),amount)
+ }
+ target.hp=Math.min(side<0?99:30,target.hp-amount)
+}
 function hit(p,n){
  let amount=active(14)?-n:n
  if(amount>0&&p.markedUntil>m.t)amount+=2
- p.hp=Math.min(p.id===undefined?30:99,p.hp-amount)
+ loseHp(p,amount)
 }
-function draw(p){if(!p.deck.length)p.hp-=++p.fat;else (p.h.length<8?p.h:p.bin).push(p.deck.pop())}
+function draw(p){if(!p.deck.length)loseHp(p,++p.fat);else (p.h.length<8?p.h:p.bin).push(p.deck.pop())}
 function begin(){
  let p=m.p[m.t%2];p.e=Math.min(6,3+(m.t>>1));p.block=false
  p.u.forEach(u=>{u.ready=!u.stun;delete u.stun})
@@ -145,7 +154,7 @@ function play(i,j){
  if(breaker(id)){
  if(q.block){q.block=false;m.note='NOT TODAY! Switch blocked.';end();return}
  m.cool=m.t+3
- if(id===20){m.options=mix([9,10,11,12,13]).slice(0,2);if(m.t%2)challenge(m.options[0]);else m.phase='choose'}
+ if(id===20){m.options=mix([9,10,11,12,13,95,96]).slice(0,2);if(m.t%2)challenge(m.options[0]);else m.phase='choose'}
  else challenge(id)
  }
  clean()
@@ -163,8 +172,10 @@ function ai(){
    if(weak>=0&&shot!==undefined){play(shot,weak);continue}
    const slam=choices.find(i=>p.h[i]===60)
    if(slam!==undefined&&(q.u.length||q.hp<=3)){play(slam);continue}
-   const sweep=choices.find(i=>[80,89,54].includes(p.h[i]))
+   const sweep=choices.find(i=>[80,89,54,105,117].includes(p.h[i]))
    if(sweep!==undefined&&q.u.length>=2&&p.hp>1){play(sweep);continue}
+   const removal=choices.find(i=>[97,109,115].includes(p.h[i]))
+   if(removal!==undefined&&q.u.length){play(removal);continue}
  }
  let i=active(14)?-1:p.u.findIndex(u=>u.ready)
  if(i>=0){
@@ -257,7 +268,10 @@ function act(i){
     g.bd[rt]=1;g.bd[rf]=0
    }
    g.msg='Captures '+g.a+' to '+g.b
-   if(++g.n<4&&g.bd.includes(-1)&&g.bd.includes(1))return
+   if(++g.n<4&&g.bd.includes(-1)&&g.bd.includes(1)){
+     if(chessMoves(g.bd,-1).length)return
+     g.msg='No moves left. The board settles.'
+   }
   } else g.msg='No moves left. The board settles.'
  }
  if(id===9){if(i<2&&g.left){g.d[0][i]=1+rand(6);g.left--;return}
@@ -278,5 +292,18 @@ function act(i){
  g.bets.forEach((v,j)=>{g.a+=Number(v>g.cpu[j]);g.b+=Number(v<g.cpu[j])});g.msg=g.bets.join('/')+' vs '+g.cpu.join('/')}
  let old=m.p.map(p=>p.hp)
  if(g.a!==g.b){let w=Number(g.b>g.a);hit(m.p[1-w],cards[id].stakes??[6,6,4,4,3][id-9]);if(id===13)draw(m.p[w])}
+ if(m.boss>=0&&m.p.every(p=>p.hp>0)){
+   const side=m.t%2,p=m.p[side]
+   const value=(side?g.b>g.a:g.a>g.b)?4:2
+   const name=side?'Rival':'You'
+   if(p.u.length<3){
+     const id=[37,33,30,55,49,34,39][m.boss]
+     p.u.push({id,atk:value,hp:value,token:true,ready:false})
+     g.msg+=' / '+name+' +'+value+'/'+value
+   }else{
+     draw(p)
+     g.msg+=' / '+name+' drew one'
+   }
+ }
  g.delta=m.p.map((p,i)=>p.hp-old[i]);m.phase='score'
 }

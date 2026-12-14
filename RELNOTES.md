@@ -1,21 +1,11 @@
-A browser card duel: eight themed rooms, 118 cards and five Reality Breaker mini-games. Plain HTML/CSS/JS, no build step, no dependencies.
+Rival portraits now share one on-screen height and nothing is cropped.
 
-**Included**
+**Fixed**
 
-- Eight rooms, each with its own art, table and themed card spread, one per rival
-- 118 cards, deck building, collection browser with filters
-- Five Reality Breaker mini-games: match-three, dice, rhythm, pawn duel, negotiation
-- Seven-page opening comic, per-room props and themed hands
-- Options with save export/import, configurable end-turn key
-
-**Run it**
-
-```sh
-python -m http.server 8099
-# open http://127.0.0.1:8099/
-```
-
-The zip contains the whole game, art included.
+- every rival is drawn from its own source aspect at a common 180px height with the feet on the table line, instead of a hardcoded per-boss width against a fixed height with a cropping fit, which cut the top of the head on the wide frames and pushed the figure down into the hand row
+- the rival's speech bubble used to sit permanently over his head; it is now a tooltip on hover or keyboard focus, and the portrait itself is focusable and labelled
+- the boss select poster uses the same rule, so no portrait is cropped there either
+- all seven room screenshots in the README are re-shot
 
 **Checks**
 
@@ -23,4 +13,4 @@ The zip contains the whole game, art included.
 
 **Known gaps**
 
-Card pool is roughly half the size of the design sheet, the card-removal screen is still plain text, the result screen does not report damage or turn counts, and the build has not had a full human playtest. See TODO.md.
+Card pool is roughly half the design sheet, the card-removal screen is still plain text, the result screen does not report damage or turn counts, and the build has not had a full human playtest. See TODO.md.

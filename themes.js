@@ -59,7 +59,7 @@ cards.push({name:'Suddenly Chess',cost:3,art:20,type:'Reality',stakes:5,theme:-1
 // Three more cards per house, built from that house's own props and gimmicks.
 // Ids start at 97 so every existing card id keeps its meaning.
 const houseExtras=[
-  [['Pinfall',2,'Front foe takes 3 and sits out next turn.',5],
+  [['Pinfall',2,'Stun their front and hit for 3. Empty? Hit face.',5],
    ['Mask Sale',1,'Draw one. Three units? Heal 2.',21],
    ['Ring Ropes',2,'Your front gains +2 ATK for good.',37]],
   [['Ball Gag',1,'Rival front loses 2 ATK, min 1.',15],
@@ -71,13 +71,13 @@ const houseExtras=[
   [['Black Cat',1,'Call a 1/2 cat.',26],
    ['Coven Circle',2,'Heal 2 for each ally you control.',2],
    ['Moon Eye',3,'Stun the rival front. Draw one.',55]],
-  [['Severance Package',2,'Destroy the weakest rival unit.',17],
+  [['Severance Package',2,'Kill weakest foe. Empty? Hit face for 2.',17],
    ['Hostile Bid',1,'Draw one. Rival loses 1 energy.',31],
    ['Board Meeting',3,'All your units gain +1 ATK and +1 HP.',16]],
   [['IV Drip',1,'Heal your front 2 and draw one.',34],
    ['Overclock',2,'Front gains +3 ATK and decays 1 HP a turn.',20],
    ['Specimen Jar',2,'Call a 2/2 specimen.',47]],
-  [['Quickdraw',1,'Hit the rival front for 2.',39],
+  [['Quickdraw',1,'Hit front for 2. Empty? Hit face for 2.',39],
    ['Wanted Poster',2,'Rival front takes +2 damage this turn.',14],
    ['Sandstorm',3,'Hit all rival units for 1. Heal yours 1.',18]]
 ]
@@ -100,21 +100,22 @@ function houseHand(pool,boss){
 }
 
 function bossDeck(boss){
-  const signature=[
-    [21,25,37,45,58,5,9,12,0,1],
-    [22,33,41,50,54,80,8,15,1,4],
-    [23,30,34,38,48,7,14,10,3,4],
-    [24,26,42,55,57,89,13,14,2,3],
-    [31,49,50,59,52,7,16,17,1,3],
-    [34,35,44,47,53,6,15,10,4,0],
-    [27,32,39,40,56,11,9,20,1,0]
+  // 18 fighters, eight different house cards, a second signature show
+  // and three tactics. The rival never looks at the player's deck.
+  const cast=[
+    [21,25,37,45,58,3,52,0,1],
+    [22,33,41,50,54,2,52,1,4],
+    [23,30,34,38,48,52,1,3,4],
+    [24,26,42,55,57,52,1,2,3],
+    [31,49,50,59,52,2,54,1,3],
+    [34,35,44,47,53,52,2,4,0],
+    [27,32,39,40,56,52,2,1,0]
   ][boss]
   const hand=houseCards[boss].map((_,i)=>60+boss*5+i)
-  const support=[0,1,2,3,4,25,52,53,54].filter(i=>!signature.includes(i))
-  const extras=[
-    [0,2,3],[0,2],[1,2,3,4],[1,2,3],[1,2,3],[1,2,3,4],[0,1,2,3]
-  ][boss].map(i=>hand[i])
-  return [...signature,...signature,...hand,...extras,...support.slice(0,5-extras.length)]
+  const props=houseExtras[boss].map((_,i)=>97+boss*3+i)
+  const tactics=[[60,95,12],[97,8,15],[105,10,14],[89,13,95],
+                 [109,16,96],[89,15,10],[115,11,20]][boss]
+  return [...cast,...cast,...hand,...props,hand[2],...tactics]
 }
 
 function resolveTheme(id,p,q){
@@ -262,7 +263,7 @@ function resolveTheme(id,p,q){
     case 103:spawn(35,1,2);break
     case 104:if(f)f.hp=Math.min(12,f.hp*2);else draw(p);break
     case 105:q.u.forEach(u=>hit(u,2));hit(p,1);break
-    case 106:spawn(30,1,2);break
+    case 106:spawn(36,1,2);break
     case 107:hit(p,-2*p.u.length);break
     case 108:if(r)r.stun=true;draw(p);break
     case 109:{
@@ -453,13 +454,22 @@ function renderThemeMode(g,go){
   if(g.id===67&&g.banked){
     plank(177,226,280,44,'Banked! Watch rival roll',()=>go(2),true)
   }else if(g.id===72){
-    r.choices.forEach((_,i)=>option(i,179,200+40*i,279,32,i===1))
+    r.choices.forEach((_,i)=>{
+      const b=option(i,179,200+40*i,279,32,i===1)
+      b.style.font='bold 15px/1 Consolas, "Courier New", monospace'
+      b.style.transform='none'
+    })
   }else{
     const icons={
-      62:[21,25,37],67:[9,9,17],87:[8,20,19],92:[39,27,32]
+      62:[21,25,37],67:[null,null,17],87:[8,20,19]
     }[g.id]
     r.choices.forEach((_,i)=>{
-      art(icons[i],189+103*i,215,53,(i-1)*4)
+      if(g.id===92)sprite('stone'+i,174+103*i,211,83,56)
+      else if(g.id===67&&i===0)sprite('die3',190,215,51,51)
+      else if(g.id===67&&i===1){
+        sprite('die2',276,213,42,42).style.transform='rotate(-9deg)'
+        sprite('die4',317,226,42,42).style.transform='rotate(9deg)'
+      }else art(icons[i],189+103*i,215,53,(i-1)*4)
       const b=option(i,164+103*i,272,100,31,i===1)
       if(g.id===87||g.id===62)b.style.filter=['none','none','hue-rotate(-125deg)'][i]
     })

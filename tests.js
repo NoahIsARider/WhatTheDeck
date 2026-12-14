@@ -9,9 +9,17 @@ function runSuite() {
   const checks = []
   const failures = []
   const modes = new Set()
-  assert(cards.length >= 95, 'Expected all core and campaign cards')
-  const modules = [9, 10, 11, 12, 13]
-  for (let i = 62; i <= 92; i += 5) modules.push(i)
+  assert(cards.length >= 118, 'Expected all core and campaign cards')
+  const modules = cards.flatMap((card,i)=>card.type==='Reality'?[i]:[])
+  const shows = { player: 0, rival: 0 }
+  check('Every house fields its three prop cards; both new shows are in the starter', () => {
+    for(let boss=0;boss<7;boss++){
+      const list=bossDeck(boss)
+      for(let i=0;i<3;i++)assert(list.includes(97+3*boss+i))
+    }
+    assert(starter.includes(95)&&starter.includes(96))
+    assert.equal(modules.length,14)
+  })
 
   function check(name, fn) {
     try {
@@ -281,6 +289,16 @@ function runSuite() {
     assert.equal(chessMoves(m.g.bd, -1).every(([f, t]) => m.g.bd[f] === -1), true)
   })
 
+  check('Suddenly Chess settles immediately if the last reply blocks the player', () => {
+    fresh()
+    challenge(96)
+    m.phase='game'
+    for(const [from,to] of [[6,3],[7,4],[8,5]])act((from+1)*9+to)
+    assert.equal(chessMoves(m.g.bd,-1).length,0)
+    assert.equal(m.phase,'score')
+    unchanged(()=>act(5))
+  })
+
   check('Every house extra card resolves without crashing and changes the board', () => {
     for (let id = 97; id < cards.length; id++) {
       fresh(7, 2)
@@ -421,7 +439,7 @@ function runSuite() {
     })
 
     check('Every three-choice path across seven themed challenges ends with the advertised stakes', () => {
-      for (const id of modules.filter(n => n >= 60)) {
+      for (const id of modules.filter(n => n >= 60&&n<95)) {
         for (let seed = 1; seed <= 16; seed++) {
           for (let path = 0; path < 27; path++) {
             fresh(seed)
@@ -463,7 +481,7 @@ function runSuite() {
   }
 
   function finishChallenge() {
-    for (let n = 0; n < 10 && m.phase === 'game'; n++) input()
+    for (let n = 0; n < 12 && m.phase === 'game'; n++) input()
     assert.equal(m.phase, 'score', 'challenge ' + m.g.id)
     assert(m.g.delta.every(Number.isFinite))
   }
@@ -522,7 +540,8 @@ function runSuite() {
         if (m.t % 2) ai()
         else {
           const attacker = p.u.findIndex(u => u.ready)
-          const recruit = preferUnits ? p.h.findIndex(id => cards[id].atk && legal(id)) : -1
+          const recruit = preferUnits === 'switch' ? p.h.findIndex(id=>breaker(id)&&legal(id))
+            : preferUnits ? p.h.findIndex(id => cards[id].atk && legal(id)) : -1
           const hand = recruit >= 0 ? recruit : p.h.findIndex(legal)
           if (attacker >= 0) attack(attacker, 0)
           else if (hand >= 0) play(hand, 0)
@@ -539,6 +558,7 @@ function runSuite() {
       else if (m.phase === 'reveal') {
         m.phase = 'game'
         modes.add(m.g.id)
+        shows[m.t%2?'rival':'player']++
       } else if (m.phase === 'game') input()
       else if (m.phase === 'score') {
         clean()
@@ -582,19 +602,24 @@ function runSuite() {
 
   if (process.argv.includes('--balance')) {
     check('Compare legal strategies on paired campaign seeds', () => {
+      const bodies=[0,1,2,3,4,21,22,24,25,26,31,32,33,43,58].flatMap(id => [id,id])
       const policies = [
-        ['Starter, keep, units first', starter, false],
-        ['Starter, mulligan, units first', starter, true],
-        ['Unit-heavy, keep, units first', [0,1,2,3,4,21,22,24,25,26,31,32,33,43,58].flatMap(id => [id,id]), false]
+        ['Starter, keep, first legal',starter,false,false],
+        ['Starter, keep, switch first',starter,false,'switch'],
+        ['Starter, keep, units first', starter, false,true],
+        ['Starter, mulligan, units first', starter, true,true],
+        ['Unit-heavy, keep, units first', bodies, false,true],
+        ['Unit-heavy, mulligan, units first', bodies, true,true]
       ]
-      for (const [label, deck, replace] of policies) {
+      for (const [label, deck, replace, priority] of policies) {
         const wins = Array(7).fill(0)
+        shows.player=shows.rival=0
         for (let seed = 1; seed <= 1000; seed++) {
           if (!(seed % 8)) continue
-          simulate(seed, deck, replace, true)
+          simulate(seed, deck, replace, priority)
           if (m.result > 0) wins[m.boss]++
         }
-        console.log(label, wins.join('/'), 'total wins', wins.reduce((a, b) => a+b), 'of 875')
+        console.log(label, wins.join('/'), 'total wins', wins.reduce((a, b) => a+b), 'of 875. Shows',shows.player,'of',shows.player+shows.rival)
       }
     })
   }

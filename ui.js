@@ -11,7 +11,7 @@ const intro=[
 function loadProgress(){
  try{
  let d=JSON.parse(localStorage.wtd3||'null')
- if(d&&d.deck?.length===30&&d.slots?.length===3)return d
+ if(d&&Array.isArray(d.deck)&&d.deck.length===30&&d.deck.every(id=>Number.isInteger(id)&&cards[id])&&Array.isArray(d.slots)&&d.slots.length===3)return d
  }catch{try{localStorage.wtd3Backup=localStorage.wtd3}catch{}}
 }
 let data=loadProgress()||{deck:starter.slice(),slots:[null,null,null],music:15,sfx:35,voice:0,font:1,key:'e'},slot=0,run,scene,sel=-1,unit=-1,boss=1,page=0,filter='All',edit=false,draft,previous,idx=0,timer,ac,loop
@@ -40,6 +40,7 @@ function reset(fn,r=9){
  else arena(r)
 }
 function shade(){box(0,0,640,360,'shade')}
+function pageframe(){box(0,0,640,360,'pageframe')}
 function panel(title,txt='',y=68,h=224,w=370){
  stage.querySelectorAll('button').forEach(b=>b.inert=true);shade()
  const x=(640-w)/2,key='head'+String(title).replace(/[^A-Za-z]/g,'')
@@ -85,17 +86,28 @@ function files(){
  })
  plank(267,259,106,29,'Back',menu)
 }
-const storyPanel=[1,1,2,3,3,4,4]
+const storyPanel=[1,5,2,3,6,4,7]
 function story(){
  reset(story);let i=run.intro
- const art='story'+storyPanel[i]
- sprite(atlas[art]?art:'felt',0,0,640,360)
- box(0,236,640,124,'shade')
- box(18,244,452,108,'panel','<div class=hint>Page '+(i+1)+' of 7</div><p>'+intro[i]+'</p>')
+ // Comic page: the art runs the full frame and the caption is a torn paper
+ // scrap pinned into the corner, the way a printed panel carries its text.
+ // Pages share one very magenta palette; grade each one so seven pages in a row
+ // do not read as seven copies of the same purple. Texture is left untouched.
+ const page=sprite('story'+storyPanel[i],0,0,640,360)
+ page.style.filter=['sepia(.36) hue-rotate(14deg) saturate(1.15)','sepia(.24) hue-rotate(158deg)','sepia(.42) hue-rotate(-22deg) saturate(.95)',
+  'sepia(.2) hue-rotate(10deg) saturate(1.1)','saturate(1.12) hue-rotate(-46deg)','sepia(.26) hue-rotate(136deg)',
+  'sepia(.3) hue-rotate(188deg) saturate(.9)'][i]
+ pageframe()
+ // paper strip sized to its own text, pinned just inside the bottom edge
+ const tw=Math.min(452,168+intro[i].length*3.2)
+ const lines=Math.ceil(intro[i].length/((tw-24)/5.35)),th=30+lines*15
+ const cap=box(18+i%2*7,340-th,tw,th,'caption',
+  '<span class=pnum>Page '+(i+1)+' of 7</span><p>'+intro[i]+'</p>')
+ cap.style.cssText+=';width:'+tw+'px;height:'+th+'px;transform:rotate('+(i%2?-1.6:1.1)+'deg)'
  function next(n){run.intro=n;save();if(n<7)story();else{boss=1;select()}}
- plank(482,246,142,28,'Skip intro',()=>next(7))
- if(i)plank(482,282,142,28,'Back',()=>next(i-1))
- i===6?plank(482,318,142,28,'Pick a fight',()=>next(i+1),true):plank(482,318,142,28,'Next',()=>next(i+1),true)
+ plank(486,252,136,26,'Skip intro',()=>next(7))
+ if(i)plank(492,288,124,25,'Back',()=>next(i-1))
+ i===6?plank(486,322,140,26,'Pick a fight',()=>next(i+1),true):plank(492,322,124,26,'Next',()=>next(i+1),true)
 }
 function available(){return run.wins.length===4?[6]:[0,1,2,3,4,5].filter(i=>!run.wins.includes(i))}
 const lines=['The only thing scripted here is your funeral.','Good boy. Let’s see if you can handle a real game.','A new formula. Care to be my next subject?','Oh, darling. You really thought you could beat me at cards?','Your lunch break has been acquired.','I was supposed to be decaf.','Each round cycles through Math, Inflation and Budget Cuts.']
@@ -107,6 +119,8 @@ function select(){
  for(let i=0;i<6;i++){
  let x=130+i%3*101,y=70+Math.floor(i/3)*113
  let a=btn(x,y,90,100,'<span style="'+paint('boss'+i)+'"></span><b>'+names[i]+'</b>',()=>{boss=i;select()},'face '+(i===boss?'on':''),names[i])
+ if(run.wins.includes(i))sprite('check',x+62,y+3,23,23,'sticker')
+ if(i===boss)sprite('crown',x+32,y-13,27,25,'sticker')
  a.disabled=!available().includes(i);a.style.transform='rotate('+(i%2?2:-3)+'deg)'
  }
  box(453,24,173,269,'poster')
@@ -114,7 +128,10 @@ function select(){
   spriteFit('boss'+boss,453+Math.round((173-hw)/2),27+Math.round((141-hh)/2),hw,Math.round(hh),boss===4||boss===5?'flip':'','contain')}
  box(456,149,168,27,'tag gold',names[boss]).style.transform='rotate(-4deg)'
  box(456,181,167,52,'hint',lines[boss]);box(460,238,159,19,'tag pink small','Difficulty    '+['★★','★','★★★','★','★★','★★','★★★'][boss])
- box(460,263,159,22,'tag ink small','Reward  /  Pick one of three')
+ box(458,263,74,23,'tag ink tiny','Pick one')
+ ;[0,1,2].forEach(i=>sprite('card'+(60+boss*5+i),538+i*28,261,25,27))
+ sprite('pile',381,306,56,55)
+ sprite('die4',138,320,35,35)
  box(182,310,184,22,'tag ink small','Fight '+(run.wins.length+1)+' of 5  /  '+names[boss])
  plank(453,302,171,46,'▶  Start!',()=>beginMatch(boss),true).style.fontSize='25px'
  btn(103,166,19,32,'◀',()=>cycle(-1),'pink');btn(431,166,19,32,'▶',()=>cycle(1),'pink')
@@ -122,7 +139,7 @@ function select(){
 function cycle(n){let a=available();boss=a[(a.indexOf(boss)+n+a.length)%a.length];select()}
 function illustration(id){return 'card'+(atlas['card'+id]?id:cards[id].art)}
 function card(id,x,y,w,h,fn,extra='',count=''){
- let c=cards[id],a=btn(x,y,w,h,'<b>'+c.name+'</b><span class=art style="width:100%;height:49%;'+paint(illustration(id),w-4,Math.round(h*0.49),'cover')+'"></span><em>'+(c.atk?c.atk+' / '+c.hp+'  ':'')+c.effect+'</em><i>'+(scene===battle?cost(id):c.cost)+'</i>'+count,fn,'card '+extra,c.name+' / '+c.effect)
+ let c=cards[id],a=btn(x,y,w,h,'<b>'+c.name+'</b><span class=art style="width:100%;height:49%;'+(id>=60&&id<95?paint(illustration(id)):paint(illustration(id),w-4,Math.round(h*0.49),'cover'))+'"></span><em>'+(c.atk?c.atk+' / '+c.hp+'  ':'')+c.effect+'</em><i>'+(scene===battle?cost(id):c.cost)+'</i>'+count,fn,'card '+(id>=60&&id<95?'house ':'')+extra,c.name+' / '+c.effect)
  a.title=c.type+' • '+c.name+' • '+c.effect;return a
 }
 function library(build=false,back=menu){
@@ -178,19 +195,21 @@ function refresh(){
 function battle(){
  reset(battle,rooms[m.boss]||0)
  let [p,q]=m.p,live=m.phase==='play'&&!(m.t%2),target=unit>=0||p.h[sel]===5
- if(active(18))stage.classList.add('cheap')
+ if(active(18))stage.classList.add('cheap');if(m.phase==='deal')stage.classList.add('opening')
  if(['game','reveal','score','ad','choose'].includes(m.phase)){
+ 
+ mode()
  box(6,7,115,28,'tag ink stat','You ♥ '+p.hp)
  box(504,7,131,28,'tag ink small',(names[m.boss]||'Rival')+' ♥ '+q.hp)
- btn(566,315,60,24,'Pause',pause,'pink small')
- mode();return
+ plank(554,313,74,28,'Pause',pause)
+ return
  }
  if(m.boss<0)sprite('pile',-9,242,89,82)
  let info=box(175,61,177,51,'hint hoverinfo','')
  info.hidden=true
  if(m.note){info.hidden=false;info.innerText=m.note}
  let rules=[14,15,17,18].filter(active).map(i=>cards[i].name)
- box(452,104,178,16,'hint','Round '+(1+(m.t>>1))+' / '+(rules.join(' + ')||'Normal rules'))
+ box(163,4,164,16,'hint','Round '+(1+(m.t>>1))+' / '+(rules.join(' + ')||'Normal rules'))
  box(5,1,72,31,'tag rip','YOU').style.cssText+=';'+paint('scrap');box(5,29,76,27,'tag ink stat','♥ '+p.hp)
  box(m.boss<0?5:85,m.boss<0?59:6,71,23,'tag ink stat','ϟ '+p.e+' / '+Math.min(6,3+(m.t>>1)))
  let rx=m.boss<0?560:347
@@ -198,18 +217,18 @@ function battle(){
  ribbon.style.cssText+=';'+paint('scrap')
  btn(rx+5,30,69,26,'♥ '+q.hp,()=>{if(unit>=0&&!q.u.length){attack(unit,-1);refresh()}},'ink stat '+(unit>=0&&!q.u.length?'glow':''))
  btn(578,249,49,20,'Pause',pause,'small')
- box(452,122,178,15,'hint',q.h.length+' in hand · '+q.deck.length+' left · ϟ '+q.e)
+ box(163,21,164,15,'hint',q.h.length+' in hand · '+q.deck.length+' left · ϟ '+q.e)
  for(let [who,person] of m.p.entries())person.u.forEach((u,i)=>{
- let a=btn((who?331:126)+i*63,138,57,68,'<span class=art style="width:50px;height:47px;'+paint(illustration(u.id))+'"></span><strong>'+(u.ready?'★ ':'')+power(u)+' / ♥ '+u.hp+'</strong>',()=>{
+ let a=btn((who?331:126)+i*63,127,57,68,'<span class=art style="width:50px;height:47px;'+paint(illustration(u.id))+'"></span><strong>'+(u.ready?'★ ':'')+power(u)+' / ♥ '+u.hp+'</strong>',()=>{
  if(!live)return
  if(who){if(unit>=0)attack(unit,i);else if(p.h[sel]===5)play(sel,i);else return;refresh()}
  else if(u.ready){unit=unit===i?-1:i;sel=-1;battle()}
  },'unit '+((who?target:unit===i)?'glow':''),cards[u.id].name)
- a.style.transform='rotate('+(who?5:-5)+'deg)';a.onmouseenter=()=>{info.hidden=false;info.innerText=cards[u.id].name+' / '+cards[u.id].effect};a.onmouseleave=()=>info.hidden=true
+ a.style.transform='rotate('+(who?5:-5)+'deg)';a.onmouseenter=()=>{if(!live)return;info.hidden=false;info.innerText=cards[u.id].name+' / '+cards[u.id].effect};a.onmouseleave=()=>info.hidden=true
  })
  box(3,312,71,41,'tag ink','Deck '+p.deck.length+'<br>Bin '+p.bin.length).style.transform='rotate(7deg)'
  inkLabel(btn(538,293,94,48,'End Turn',()=>{m.note='';end();refresh()},'plank'),'End Turn').disabled=!live
- stage.lastChild.style.cssText+=';transform:rotate(-12deg);font-size:20px'
+ stage.lastChild.style.cssText+=';transform:rotate(-12deg);font-size:20px'+(m.boss===6?';filter:hue-rotate(65deg) brightness(1.35)':'')
  let step=Math.min(86,446/p.h.length),w=Math.min(82,step+1)
  p.h.forEach((id,i)=>{
  let k=i-(p.h.length-1)/2
@@ -222,13 +241,13 @@ function battle(){
  },(sel===i?'on ':'')+(w<68?'compact':''))
  a.style.transform='rotate('+k*4+'deg)'
  let old=info.innerText
- a.onfocus=a.onmouseenter=()=>{info.hidden=false;info.innerText=cards[id].name+' / '+cards[id].effect}
+ a.onfocus=a.onmouseenter=()=>{if(m.phase==='deal')return;info.hidden=false;info.innerText=cards[id].name+' / '+cards[id].effect}
  a.onblur=a.onmouseleave=()=>{info.hidden=true;info.innerText=old}
  })
  if(m.phase==='deal'){
- box(159,168,322,21,'hint',m.boss<0?'Opening hand  /  Swap all five once?':'House hand  /  Swap for your own deck?')
- plank(200,192,107,24,'Mulligan',()=>{mulligan();refresh()})
- plank(321,192,107,24,'Keep',()=>{delete m.reserve;m.phase='play';refresh()},true)
+ box(158,104,320,20,'hint',m.boss<0?'Opening hand  /  Swap all five once?':'House hand  /  Swap for your own deck?')
+ plank(187,198,107,23,'Mulligan',()=>{mulligan();refresh()})
+ plank(344,198,107,23,'Keep',()=>{delete m.reserve;m.phase='play';refresh()},true)
  }else if(m.phase==='discard')box(199,204,239,21,'tag gold','Discard one card')
  else if(m.phase==='play'){
  if(!live){info.hidden=false;info.innerText='Rival is thinking…';timer=setTimeout(()=>{m.note='';ai();refresh()},650)}
@@ -248,7 +267,7 @@ function mode(){
  spriteFit('adframe',176,90,288,150,'','cover')
  box(150,246,340,18,'hint','MEAT MAX! Bigger. Juicier. Legally food.')
  plank(174,273,132,29,'Heal 2',()=>{hit(m.p[0],-2);m.phase='play';clean();refresh()},true)
- plank(321,273,152,29,'Draw or lose 1 HP',()=>{draw(m.p[0]);hit(m.p[0],1);m.phase='play';clean();refresh()});return
+ plank(321,273,152,29,'Draw & lose 1 HP',()=>{draw(m.p[0]);hit(m.p[0],1);m.phase='play';clean();refresh()});return
  }
  if(m.phase==='choose'){
  panel('Wrong Channel','Pick your poison.',62,233)
@@ -263,11 +282,11 @@ function mode(){
  }
  if(m.phase==='reveal'){
  panel('Reality Breaker!',(m.t%2?'Rival':'You')+' played '+c.name,44,271)
+ if(m.boss>=0)box(383,138,105,98,'hint','Switch to call a 2/2. Win for 4/4. Full table? Draw instead.').style.fontSize='11px'
  card(g.id,267,112,106,143,()=>{m.phase='game';refresh()})
  btn(238,269,164,31,'Let’s go!',()=>{tone(440,.35);m.phase='game';refresh()},'gold');return
  }
- sprite(['den','ring','warden','lab','witch','office','factory','outpost'][m.boss+1]||'den',0,0,640,360)
- box(0,0,640,360,'shade')
+ box(145,14,347,332,'poster')
  box(165,25,305,34,'tag gold title',c.name).style.color='#25151b'
  box(160,65,315,21,'hint',c.effect)
  box(350,86,112,26,'tag gold',g.b+' Rival')
@@ -324,13 +343,15 @@ function result(){
  sprite(['den','ring','warden','lab','witch','office','factory','outpost'][m.boss+1]||'den',0,0,640,360)
  box(0,0,640,360,'shade')
  panel(win?'You win!':m.result?'You lose!':'Draw!',(win?'The universe regrets this.':'The universe shrugs.')+'<br>'+m.p.map(p=>p.hp+' HP').join(' vs '),69,223)
- sprite(win?'dog':'rabbit',152,160,123,120)
- plank(292,172,172,37,run&&win?'Claim reward':'Rematch',()=>{
+ const wounds=m.hits?m.hits.join(' / '):'—'
+ box(170,163,300,23,'tag gold small','Round '+Math.min(30,1+(m.t>>1))+'  ·  Damage taken '+wounds+'  ·  Cards played '+m.log.length)
+ sprite(win?'dog':'rabbit',157,189,112,97)
+ plank(292,194,172,34,run&&win?'Claim reward':'Rematch',()=>{
  if(!run||!win)return beginMatch(m.boss)
  run.wins.push(m.boss);run.match=null
  run.reward=mix(cards.map((_,i)=>i).filter(id=>run.deck.filter(i=>i===id).length<2)).slice(0,3);save();reward()
  },'gold')
- plank(292,226,172,32,run&&!win?'End run':'Main menu',()=>{if(run&&!win){run.done='Retired';run.match=null}else if(!run)data.quick=null;save();menu()},'pink')
+ plank(292,239,172,32,run&&!win?'End run':'Main menu',()=>{if(run&&!win){run.done='Retired';run.match=null}else if(!run)data.quick=null;save();menu()},'pink')
 }
 function reward(){
  reset(reward,5);panel('Pick one','Add a card to your run.',44,269)
@@ -341,10 +362,20 @@ function reward(){
  if(run.wins.length===2){run.trim=true;save();removeOne();return}select()
  }))
 }
-function removeOne(){
- reset(removeOne,5);panel('Cut one card','Optional deck trim',16,330,504)
- run.deck.forEach((id,i)=>btn(80+i%5*97,85+Math.floor(i/5)*30,92,26,cards[id].name,()=>{run.deck.splice(i,1);run.trim=false;save();select()},'tiny'))
- plank(420,298,109,31,'Skip',()=>{run.trim=false;save();select()},true)
+function removeOne(page=0){
+ reset(()=>removeOne(page),5)
+ box(46,14,548,329,'poster')
+ sprite('headCutonecard',205,14,211,49)
+ const pages=Math.ceil(run.deck.length/12)
+ run.deck.slice(page*12,page*12+12).forEach((id,j)=>{
+ card(id,66+j%6*86,72+Math.floor(j/6)*116,78,103,()=>{
+ run.deck.splice(page*12+j,1);run.trim=false;save();select()
+ })
+ })
+ plank(62,305,86,29,'Prev',()=>removeOne(page-1)).disabled=page===0
+ box(154,308,223,23,'hint','Click a card to remove it  /  '+(page+1)+' of '+pages)
+ plank(386,305,86,29,'Next',()=>removeOne(page+1)).disabled=page+1>=pages
+ plank(486,305,86,29,'Skip',()=>{run.trim=false;save();select()},true)
 }
 function credits(){reset(credits);panel('What the Deck?!','Original concept and story by the creator.<br>Game implementation by Codex. AI-assisted artwork.',80,197);plank(256,218,128,30,'Main menu',menu)}
 document.onkeydown=e=>{
@@ -356,5 +387,6 @@ document.onkeydown=e=>{
  if(scene===battle&&sel<0&&m.phase==='play'&&!(m.t%2)&&e.key.toLowerCase()===data.key){end();refresh()}
 }
 menu()
+
 
 

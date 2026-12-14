@@ -34,11 +34,16 @@ function arena(i){
  else{
  // Same apparent height for every rival: the box takes the source cell's own
  // aspect, so contain fills it exactly and nothing is cropped off the top.
- const cell=atlas['boss'+b],H=180,W=Math.round(H*cell[3]/cell[4]),FEET=200
+ // Each room puts its table's far edge at a different height, so the rival's
+ // waist has to land on that line or the bust reads as pasted onto the table.
+ const cell=atlas['boss'+b],H=180,W=Math.round(H*cell[3]/cell[4])
+ const FEET=[196,200,186,192,204,200,200,208][b]
  const rival=spriteFit('boss'+b,622-W,FEET-H,W,H,'actor '+(b===4||b===5?'flip':''),'contain')
+ // feather the cut-out waist so the hard edge never shows against the table
+ rival.style.cssText+=';-webkit-mask-image:linear-gradient(to bottom,#000 74%,transparent 99%);mask-image:linear-gradient(to bottom,#000 74%,transparent 99%)'
  // The rival's line used to sit permanently over his head. Show it on hover or
  // focus instead, so the portrait is never covered.
- const talk=box(452,34,180,54,'speech',lines[b])
+ const talk=box(193,38,174,60,'speech',lines[b])
  // .speech has its own display, so the hidden attribute alone does not hide it
  talk.style.cssText+=';'+paint('scrap')+';display:none'
  talk.hidden=true
@@ -46,7 +51,7 @@ function arena(i){
  rival.setAttribute('aria-label',(names[b]||'Rival')+': '+lines[b])
  rival.onmouseenter=rival.onfocus=()=>{talk.hidden=false;talk.style.display='block'}
  rival.onmouseleave=rival.onblur=()=>{talk.hidden=true;talk.style.display='none'}
- sprite('duo',-88,114,208,194,'actor')
+ sprite('duo',-46,117,165,184,'actor')
  }
 }
 sheets.props=[1536,1024]
@@ -126,3 +131,20 @@ Object.assign(atlas,{
 })
 lettering.push(...Object.keys(atlas).filter(k=>['letters2a','letters2b','letters2d','letters2e'].includes(atlas[k][0]))
   .map(k=>k))
+sheets.house=[1250,1258]
+sheets.house2=[1619,972]
+for(let i=0;i<35;i++){
+ const x=i<20?[0,258,503,748,992,1250]:[0,325,649,972,1295,1619]
+ const y=i<20?[0,314,629,930,1258]:[0,324,648,972]
+ const j=i%5,k=Math.floor((i<20?i:i-20)/5)
+ atlas['card'+(60+i)]=[i<20?'house':'house2',x[j]+2,y[k]+2,x[j+1]-x[j]-4,y[k+1]-y[k]-4]
+}
+sheets.road=[971,1619]
+atlas.story5=['road',6,6,959,574]
+atlas.story6=['road',6,591,959,546]
+atlas.story7=['road',6,1148,959,462]
+sheets.sides=[1374,1145]
+for(let i=0;i<30;i++){
+ const y=[0,243,476,714,927,1145],j=Math.floor(i/6)
+ atlas[i<23?'card'+(95+i):['crown','stone0','stone1','stone2','check','heart','bolt'][i-23]]=['sides',i%6*229+4,y[j]+4,221,y[j+1]-y[j]-8]
+}
