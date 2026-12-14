@@ -38,7 +38,7 @@ function arena(i){
  // not a straight patch - is what hides him.
  const split=!!three
  sprite(split?roomName+'-bg':roomName,0,0,640,360)
- if(!i){sprite('dog',6,1,195,165,'actor');sprite('rabbit',455,-6,162,168,'actor')}
+ if(!i){sprite('dog',6,26,170,144,'actor');sprite('rabbit',466,20,142,147,'actor')}
  else{
  // Same apparent height for every rival: the box takes the source cell's own
  // aspect, so contain fills it exactly and nothing is cropped off the top.
@@ -61,10 +61,9 @@ function arena(i){
  // the screen edge instead: the crop is then off-frame and reads as a figure
  // standing at the edge of the shot.
  let rival
- if(three){
-  // size and placement read straight off the approved composite
-   // per-room size and seat offset, tuned against each concept sheet
-  const HS={ring:[158,5],witch:[158,5],lab:[176,22],outpost:[158,14],warden:[158,28]}[roomName]||[158,5]
+ if(three&&three[1]){
+  // per-room size and seat offset, tuned against each concept sheet
+  const HS={ring:[158,5],witch:[158,5],lab:[176,22],outpost:[158,14],warden:[172,26]}[roomName]||[158,5]
   const sh=HS[0],sw=Math.round(sh*three[1][0]/three[1][1])
   rival=spriteFit(roomName+'-hero',(roomName==='witch'?640:652)-sw,HS[1],sw,sh,'actor')
  }else{
@@ -123,6 +122,7 @@ const SHEETS3={
  witch:[null,[1191,1086],[1670,553]], lab:[null,[1009,1065],[1671,511]],
  outpost:[null,[1417,992],[1670,523]],
  warden:[null,[1214,1086],[1671,520]],
+ factory:[null,null,[1672,770]],
 }
 for(const k in SHEETS3){
  const [,hero,table]=SHEETS3[k]

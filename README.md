@@ -1,6 +1,6 @@
 # What the Deck?!
 
-![Battle screen](docs/screenshots/battle.jpg)
+![The default duel: a dog, a rabbit and a table](docs/screenshots/battle.jpg)
 
 A grubby little card game about a dog, a rabbit and a world that broke. Play cards, start a fight, accidentally start a date, and let a single die roll decide who owns the ruins.
 
