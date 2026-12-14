@@ -92,9 +92,9 @@ Occasionally the game is interrupted by a commercial for a meat product. You may
 
 ## Read the opening comic
 
-The eight-panel opening comic is in [`comic/`](comic/) and reads as a scroll: **https://noahisarider.github.io/WhatTheDeck/comic/**
+The eight-panel opening comic is served as the repo's GitHub Pages site: **https://noahisarider.github.io/WhatTheDeck/**
 
-The game itself also runs straight from the repo root: **https://noahisarider.github.io/WhatTheDeck/**
+It lives in [`docs/`](docs/) (that folder is the whole published site, the game is not served there). Locally: `python -m http.server 8123 -d docs`.
 
 ## Desktop build
 
