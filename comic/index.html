@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expired Beer &amp; Sour Pizza — A Short Story from WhatTheDeck</title>
+<meta name="description" content="Eight panels, one scroll. The opening comic of What the Deck?!">
+<style>
+  :root{
+    --panel-ratio: 370 / 505;
+    --crimson-hi:#c23940;
+    --crimson-mid:#7d1c27;
+    --crimson-lo:#320a12;
+  }
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--crimson-lo);
+    color:#f0d8b8;
+    font-family:"Courier New",monospace;
+    overflow-x:hidden;
+  }
+
+  /* ---------- the crimson sky ---------- */
+  /* Painted once into a canvas on load: warped fbm clouds, posterised into
+     print-like bands, then hatched, speckled and grained. No image files. */
+  #sky{position:fixed; inset:0; width:100%; height:100%; z-index:-4; display:block}
+  .grain{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='linear' slope='1.5'/></feComponentTransfer></filter><rect width='220' height='220' filter='url(%23n)'/></svg>"),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='520' height='520' filter='url(%23m)' opacity='0.5'/></svg>");
+    background-size:220px 220px, 520px 520px;
+    opacity:.82; mix-blend-mode:overlay;
+  }
+  .vignette{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:radial-gradient(118% 88% at 50% 42%, transparent 38%, rgba(12,2,5,.62) 100%);
+  }
+
+  /* ---------- the panels ---------- */
+  main{position:relative; z-index:1}
+  .frame{
+    height:100vh;
+    height:100svh;
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .frame img{
+    display:block;
+    height:100%;
+    width:auto;
+    max-width:100vw;
+    object-fit:contain;
+    box-shadow:0 0 0 1px rgba(20,8,12,.9), 0 18px 60px rgba(10,0,4,.65);
+    opacity:0;
+    transform:translateY(26px) scale(.988);
+    transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1);
+  }
+  .frame.seen img{opacity:1; transform:none}
+  /* narrow screens: fit the width instead of the height */
+  @media (max-aspect-ratio: 370/505){
+    .frame img{height:auto; width:100vw; max-height:100svh; object-fit:contain}
+  }
+
+  .hint{
+    position:fixed; left:50%; bottom:22px; transform:translateX(-50%);
+    font:700 11px/1 "Courier New",monospace; letter-spacing:3px; text-transform:uppercase;
+    color:#f3d9bb; opacity:.72; text-shadow:0 1px 6px #1a0308;
+    transition:opacity .5s ease; pointer-events:none;
+  }
+  .hint.gone{opacity:0}
+  .hint::after{
+    content:""; display:block; width:1px; height:26px; margin:9px auto 0;
+    background:linear-gradient(#f3d9bb,transparent);
+    animation:fall 2.4s ease-in-out infinite;
+  }
+  @keyframes fall{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(6px);opacity:.95}}
+
+  footer{
+    min-height:52vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:10px; text-align:center; padding:0 24px 60px;
+  }
+  footer h1{
+    margin:0; font:italic 700 clamp(20px,3.2vw,34px)/1.15 "Impact","Haettenschweiler",sans-serif;
+    letter-spacing:1px; color:#f6dfc0; text-shadow:0 2px 0 #3a0b12;
+  }
+  footer p{margin:0; font-size:12px; letter-spacing:2px; text-transform:uppercase; opacity:.6}
+  footer a{color:#ffd9a8; text-decoration:none; border-bottom:1px solid rgba(255,217,168,.45)}
+  footer a:hover{border-bottom-color:#ffd9a8}
+</style>
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<script>
+  // ---- hand-painted crimson sky -------------------------------------------
+  // Warped value noise, posterised so the cloud masses break into print-like
+  // steps, plus scratched hatching, ink spatter and grain. Cheap enough to
+  // repaint on resize.
+  (function paintSky(){
+    const cv = document.getElementById('sky');
+    const ctx = cv.getContext('2d', { alpha: false });
+
+    function hash(x, y, s){
+      let h = x * 374761393 + y * 668265263 + s * 1274126177;
+      h = (h ^ (h >> 13)) * 1274126177;
+      return ((h ^ (h >> 16)) >>> 0) / 4294967295;
+    }
+    function smooth(t){ return t * t * t * (t * (t * 6 - 15) + 10); }
+    function noise(x, y, s){
+      const xi = Math.floor(x), yi = Math.floor(y);
+      const xf = x - xi, yf = y - yi;
+      const a = hash(xi, yi, s), b = hash(xi + 1, yi, s);
+      const c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s);
+      const u = smooth(xf), v = smooth(yf);
+      return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v;
+    }
+    function fbm(x, y, s, oct){
+      let v = 0, amp = .5, f = 1, norm = 0;
+      for (let i = 0; i < oct; i++){
+        v += amp * noise(x * f, y * f, s + i * 17);
+        norm += amp; amp *= .5; f *= 2.03;
+      }
+      return v / norm;
+    }
+
+    // 色带: 从近黑的深红到被照亮的猩红
+    const RAMP = [
+      [26, 5, 10], [43, 8, 14], [64, 12, 20], [88, 17, 27],
+      [113, 23, 34], [138, 31, 42], [162, 43, 50], [184, 58, 60]
+    ];
+
+    function paint(){
+      const w = Math.min(1400, Math.round(innerWidth / 1.25));
+      const h = Math.min(900, Math.round(innerHeight / 1.25));
+      cv.width = w; cv.height = h;
+      const img = ctx.createImageData(w, h);
+      const d = img.data;
+      const BANDS = 9, seed = 11;
+
+      for (let y = 0; y < h; y++){
+        const ny = y / h;
+        for (let x = 0; x < w; x++){
+          const nx = x / w;
+          // domain warp
+          const wx = nx * 2.9 + 0.55 * fbm(nx * 2.2 + 5.1, ny * 2.2 + 1.7, seed + 3, 4);
+          const wy = ny * 2.2 + 0.55 * fbm(nx * 2.2 + 19.3, ny * 2.2 + 8.9, seed + 7, 4);
+          let v = fbm(wx * 1.7, wy * 1.7, seed, 5);
+          // 天空上部亮一些, 下部沉下去
+          v = v * 0.92 + (1 - ny) * 0.30 - 0.06;
+          // 抖动 + 色阶化, 让边缘像印刷网点而不是平滑渐变
+          const jitter = (hash(x, y, 5) - 0.5) * 0.10;
+          const q = Math.min(0.999, Math.max(0, v + jitter));
+          let band = Math.floor(q * BANDS) / (BANDS - 1);
+          band = Math.min(1, band);
+          const f = band * (RAMP.length - 1);
+          const i0 = Math.floor(f), i1 = Math.min(RAMP.length - 1, i0 + 1);
+          const t = f - i0;
+          let r = RAMP[i0][0] + (RAMP[i1][0] - RAMP[i0][0]) * t;
+          let g = RAMP[i0][1] + (RAMP[i1][1] - RAMP[i0][1]) * t;
+          let b = RAMP[i0][2] + (RAMP[i1][2] - RAMP[i0][2]) * t;
+
+          // 斜向刮痕: 线宽和有没有线都跟着噪声走, 不做等距排线
+          const m1 = fbm(x * 0.018, y * 0.018, 77, 3);
+          if (m1 > 0.33){
+            const q1 = x * 0.9 + y * 0.45;
+            const cell1 = Math.floor(q1 / 7), fr1 = q1 - cell1 * 7;
+            const w1 = 0.5 + 1.5 * m1 + 0.9 * hash(cell1, 3, 31);
+            if (fr1 < w1 && hash(cell1, 7, 5) > 0.22 && q > 0.28){
+              const k = 0.55 + 0.18 * hash(cell1, 11, 2);
+              r *= k; g *= k; b *= k;
+            }
+          }
+          const m2 = fbm(x * 0.026 + 9.1, y * 0.026 + 4.4, 123, 3);
+          if (m2 > 0.40){
+            const q2 = x * 0.35 - y * 0.95;
+            const cell2 = Math.floor(q2 / 12), fr2 = q2 - cell2 * 12;
+            const w2 = 0.4 + 1.2 * m2 + 0.8 * hash(cell2, 17, 41);
+            if (fr2 < w2 && hash(cell2, 23, 8) > 0.35 && q > 0.36){
+              const k = 0.72 + 0.14 * hash(cell2, 29, 6);
+              r *= k; g *= k; b *= k;
+            }
+          }
+          // 墨点飞溅
+          const sp = hash(x * 3 + 7, y * 3 + 1, 91);
+          const spCluster = fbm(x * 0.05 + 31.7, y * 0.05 + 12.3, 55, 2);
+          if (sp > 0.9955 - spCluster * 0.006) { r *= 0.32; g *= 0.28; b *= 0.28; }
+
+          // 颗粒
+          const gr = (hash(x, y, 13) - 0.5) * 26;
+          const o = (y * w + x) * 4;
+          d[o] = Math.max(0, Math.min(255, r + gr));
+          d[o + 1] = Math.max(0, Math.min(255, g + gr * 0.7));
+          d[o + 2] = Math.max(0, Math.min(255, b + gr * 0.6));
+          d[o + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+
+      // 大块墨渍, 打破规整感
+      ctx.globalCompositeOperation = 'multiply';
+      const blots = [[.12,.22,.26],[.82,.34,.22],[.55,.78,.3],[.3,.62,.18],[.7,.9,.24]];
+      for (const [bx, by, br] of blots){
+        const cx = bx * w, cy = by * h, rr = br * Math.max(w, h) * .55;
+        const gr = ctx.createRadialGradient(cx, cy, rr * .15, cx, cy, rr);
+        gr.addColorStop(0, 'rgba(60,14,18,.55)');
+        gr.addColorStop(.6, 'rgba(40,8,12,.3)');
+        gr.addColorStop(1, 'rgba(30,6,10,0)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+    }
+
+    paint();
+    let raf;
+    addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(paint); });
+  })();
+</script>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<main>
+  <section class="frame"><img src="panels/panel-1.jpg" alt="Expired Beer and Sour Pizza: a dog and a rabbit at a greasy table." width="370" height="505"></section>
+  <section class="frame"><img src="panels/panel-2.jpg" alt="A cracked moon over a ruined city." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/panel-3.jpg" alt="The plan: keep a roof, keep a little beer, and hope for a pizza." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/panel-4.jpg" alt="Walking to the neon doorway where the lights are still on." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/panel-5.jpg" alt="The regulars: a masked wrestler, a captain, a scientist and more." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/panel-6.jpg" alt="The dog lays a hand on the cards." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/panel-7.jpg" alt="The two sit on a rooftop under the ruined moon." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/panel-8.jpg" alt="A pizza box and two cans: a card game for people who have nothing better to do." width="370" height="505" loading="lazy"></section>
+
+  <footer>
+    <h1>Expired Beer &amp; Sour Pizza</h1>
+    <p>A short story from <a href="https://github.com/NoahIsARider/WhatTheDeck">What the Deck?!</a></p>
+  </footer>
+</main>
+
+<div class="hint" id="hint">scroll</div>
+
+<script>
+  // Panels fade up as they come into view; the scroll hint leaves after the first one.
+  const frames = [...document.querySelectorAll('.frame')];
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) e.target.classList.add('seen');
+  }, { threshold: .35 });
+  frames.forEach(f => io.observe(f));
+  frames[0].classList.add('seen');
+
+  const hint = document.getElementById('hint');
+  addEventListener('scroll', () => {
+    hint.classList.toggle('gone', scrollY > innerHeight * .25);
+  }, { passive: true });
+</script>
+</body>
+</html>

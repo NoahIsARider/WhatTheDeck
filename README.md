@@ -90,6 +90,12 @@ Playing a Reality card turns the duel into something else. The card decides whic
 
 Occasionally the game is interrupted by a commercial for a meat product. You may take the healing or the card, not both.
 
+## Read the opening comic
+
+The eight-panel opening comic is in [`comic/`](comic/) and reads as a scroll: **https://noahisarider.github.io/WhatTheDeck/comic/**
+
+The game itself also runs straight from the repo root: **https://noahisarider.github.io/WhatTheDeck/**
+
 ## Desktop build
 
 The Windows release ships a single portable executable: `WhatTheDeck-1.0.0-portable.exe`. Double-click it, no install, no browser needed. The window is 1280x720, F11 toggles full screen, F12 opens the developer console.
