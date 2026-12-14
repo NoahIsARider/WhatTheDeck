@@ -56,7 +56,7 @@ function arena(i){
  // bottom edge; his head then lands where the concept sheet puts it.
  const SEAT={ring:203,lab:185,witch:200,outpost:180}
  // factory keeps the original portrait: its cut edge sits well under the rim
- const FEET=(roomName==='factory')?252:(split?(SEAT[roomName]||204):204)
+ const FEET=(roomName==='factory')?170:(split?(SEAT[roomName]||204):204)
  // The portraits are cropped tight to their subject, so the art's own right
  // edge lands inside the frame and slices the cape. Let him bleed 26px past
  // the screen edge instead: the crop is then off-frame and reads as a figure
@@ -69,7 +69,9 @@ function arena(i){
   rival=spriteFit(roomName+'-hero',(roomName==='witch'?640:652)-sw,HS[1],sw,sh,'actor')
  }else{
   const BX=(roomName==='factory')?628:666
-  rival=spriteFit('boss'+b,BX-W,FEET-H,W,H,'actor '+(b===4||b===5?'flip':''),'contain')
+  const BH2=(roomName==='factory')?152:H
+  const W2=Math.round(BH2*cell[3]/cell[4])
+  rival=spriteFit('boss'+b,BX-W2,FEET-BH2,W2,BH2,'actor '+(b===4||b===5?'flip':''),'contain')
  }
  // No mask: he is drawn 70px past the table edge and the table plate, which is
  // composited in front of him, hides that overlap along its own silhouette.
