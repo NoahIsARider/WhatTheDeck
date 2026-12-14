@@ -226,7 +226,7 @@ function battle(){
  },'unit '+((who?target:unit===i)?'glow':''),cards[u.id].name)
  a.style.transform='rotate('+(who?5:-5)+'deg)';a.onmouseenter=()=>{if(!live)return;info.hidden=false;info.innerText=cards[u.id].name+' / '+cards[u.id].effect};a.onmouseleave=()=>info.hidden=true
  })
- box(0,298,88,40,'tag ink small','Deck '+p.deck.length+'<br>Bin '+p.bin.length)
+ box(8,284,88,40,'tag ink small','Deck '+p.deck.length+'<br>Bin '+p.bin.length)
  inkLabel(btn(538,293,94,48,'End Turn',()=>{m.note='';end();refresh()},'plank'),'End Turn').disabled=!live
  stage.lastChild.style.cssText+=';transform:rotate(-12deg);font-size:20px'+(m.boss===6?';filter:hue-rotate(65deg) brightness(1.35)':'')
  let step=Math.min(86,446/p.h.length),w=Math.min(82,step+1)
