@@ -1,0 +1,63 @@
+{
+  "name": "what-the-deck",
+  "productName": "What the Deck",
+  "version": "1.0.0",
+  "description": "What the Deck?! - a grubby card duel across eight rooms",
+  "author": "NoahIsARider",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "exe": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "deck.whatthe.deck",
+    "productName": "WhatTheDeck",
+    "artifactName": "WhatTheDeck-${version}-portable.${ext}",
+    "directories": {
+      "output": "dist-desktop",
+      "buildResources": "desktop"
+    },
+    "files": [
+      "index.html",
+      "style.css",
+      "game.js",
+      "themes.js",
+      "art.js",
+      "ui.js",
+      "assets/**/*",
+      "desktop/**/*",
+      "!tests.js",
+      "!scripts/**/*",
+      "!art-source/**/*",
+      "!review/**/*",
+      "!docs/**/*",
+      "!dist/**/*",
+      "!dist-desktop/**/*",
+      "!Concepts/**/*",
+      "!*.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "WhatTheDeck-${version}-portable.exe"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "electronVersion": "33.4.11"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  }
+}

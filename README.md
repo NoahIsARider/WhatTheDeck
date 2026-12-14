@@ -90,6 +90,19 @@ Playing a Reality card turns the duel into something else. The card decides whic
 
 Occasionally the game is interrupted by a commercial for a meat product. You may take the healing or the card, not both.
 
+## Desktop build
+
+The Windows release ships a single portable executable: `WhatTheDeck-1.0.0-portable.exe`. Double-click it, no install, no browser needed. The window is 1280x720, F11 toggles full screen, F12 opens the developer console.
+
+It is an Electron shell around the same page in `index.html`, so the web build and the exe are always the same game. To rebuild it:
+
+```sh
+npm install
+npx electron-builder --win portable --x64
+```
+
+The exe icon and version strings are the game's own (beer and pizza, `assets/icon.ico`).
+
 ## Run it
 
 No build step, no dependencies, no bundler. The game is plain HTML, CSS and classic scripts.
