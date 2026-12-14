@@ -100,11 +100,11 @@ function story(){
  pageframe()
  // paper strip sized to its own text, pinned just inside the bottom edge
  const tw=Math.min(452,168+intro[i].length*3.2)
- const lines=Math.ceil(intro[i].length/((tw-24)/5.35)),th=30+lines*15
+ const lines=Math.ceil(intro[i].length/((tw-52)/5.35)),th=44+lines*15
  const cap=box(18+i%2*7,340-th,tw,th,'caption',
   '<span class=pnum>Page '+(i+1)+' of 7</span><p>'+intro[i]+'</p>')
  cap.style.cssText+=';width:'+tw+'px;height:'+th+'px;transform:rotate('+(i%2?-1.6:1.1)+'deg)'
-   +';background-image:url(assets/paper-aged.png);background-size:100% 100%;background-repeat:no-repeat;background-color:transparent'
+   +';background-image:url(assets/caption-plate.png);background-size:100% 100%;background-repeat:no-repeat;background-color:transparent;clip-path:none;border:0;box-shadow:none;padding-left:30px;padding-right:26px;padding-top:16px'
  function next(n){run.intro=n;save();if(n<7)story();else{boss=1;select()}}
  plank(486,252,136,26,'Skip intro',()=>next(7))
  if(i)plank(492,288,124,25,'Back',()=>next(i-1))
