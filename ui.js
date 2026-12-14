@@ -99,12 +99,12 @@ function story(){
  reset(story);let i=run.intro
  // Comic page: the art runs the full frame and the caption is a torn paper
  // scrap pinned into the corner, the way a printed panel carries its text.
- // Pages share one very magenta palette; grade each one so seven pages in a row
- // do not read as seven copies of the same purple. Texture is left untouched.
+ // Keep the page's own purple. Only a couple of pages lean red, the rest stay
+ // where the art put them, so the run does not swing between unrelated hues.
  const page=sprite('story'+storyPanel[i],0,0,640,360)
- page.style.filter=['sepia(.36) hue-rotate(14deg) saturate(1.15)','sepia(.24) hue-rotate(158deg)','sepia(.42) hue-rotate(-22deg) saturate(.95)',
-  'sepia(.2) hue-rotate(10deg) saturate(1.1)','saturate(1.12) hue-rotate(-46deg)','sepia(.26) hue-rotate(136deg)',
-  'sepia(.3) hue-rotate(188deg) saturate(.9)'][i]
+ page.style.filter=['saturate(1.04)','sepia(.16) hue-rotate(-24deg) saturate(1.1)','hue-rotate(-3deg) saturate(1.03)',
+  'saturate(1.02)','sepia(.14) hue-rotate(-18deg) saturate(1.06)','hue-rotate(4deg) saturate(1.03)',
+  'saturate(1.05)'][i]
  pageframe()
  // paper strip sized to its own text, pinned just inside the bottom edge
  const tw=Math.min(452,168+intro[i].length*3.2)
