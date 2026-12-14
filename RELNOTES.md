@@ -1,13 +1,31 @@
-Every battle room is now composited from layers cut out of its own concept sheet.
+Demo build. A complete, playable run from the main menu to the final rival. The paid version will add the rest of the card pool and more content on top of this build.
 
-**What changed**
+**In this build**
 
-- five rooms (wrestler, witch, scientist, outpost, warden) ship three separate plates: the room with no table and no character, the rival alone with the torso running past the bottom edge, and the table alone keyed out of a flat backdrop. Draw order is background, rival, table, player, cards, so the table's own curved silhouette hides the rival's waist — no masks, no straight cuts, no floating busts
-- hands are generated fully inside the frame on every rival
-- the factory room gets a background plate and a table plate, and keeps its original Experiment portrait, shrunk and raised so the table no longer swallows him
-- the default duel's dog and rabbit are smaller and seated lower, and the DECK/BIN plate is straight and out of the cards' way
-- every screenshot in the README is re-taken; the hero image is now the dog-and-rabbit duel
+- eight rooms, each with its own art, table and themed card spread, one per rival
+- 118 cards, deck building, collection browser with filters
+- seven-page opening comic on torn paper plates
+- five Reality Breaker mini-games plus 35 themed challenges, every one implemented
+- options with save export and import
+
+**What changed in this pass**
+
+- five battle rooms are composited from three plates cut out of their own concept sheets: the room with no table and no character, the rival alone with the torso running past the frame, and the table alone on transparency. The table's own silhouette hides the rival's waist, so there are no masks, straight cuts or floating busts
+- the factory keeps its original Experiment portrait, shrunk and raised, on a new background plate and a lower steel table
+- the default duel's dog and rabbit are smaller, and the dog and rabbit are drawn in front of the boss select panel
+- comic captions sit on generated white torn paper with ink smudges and cracks
+
+**Run it**
+
+```sh
+python -m http.server 8099
+# open http://127.0.0.1:8099/
+```
 
 **Checks**
 
-`node tests.js` → 28 checks passed. `node scripts/harness.mjs` → 232 atlas entries over 55 sheets, all rects inside their sheets.
+`node tests.js` -> 28 checks passed. `node scripts/harness.mjs` -> 232 atlas entries over 55 sheets, all rects inside their sheets.
+
+**Not in this build**
+
+The card pool is roughly half the design sheet, the card-removal screen is still plain text, the result screen does not report damage or turn counts, and the build has not had a full human playtest. See TODO.md.
