@@ -37,8 +37,10 @@ function arena(i){
  // alone on transparency. The rival is drawn between them, so the oval edge -
  // not a straight patch - is what hides him.
  const split=!!three
- if(b>=7) sprite(roomName+'Wall',0,0,640,132)
- else sprite(split?roomName+'-bg':roomName,0,0,640,360)
+ if(b>=7){
+  sprite(roomName+'Wall',0,0,640,132)
+  sprite(roomName+'Desk',0,132,640,228)
+ }else sprite(split?roomName+'-bg':roomName,0,0,640,360)
  if(!i){sprite('dog',12,34,150,127,'actor');sprite('rabbit',474,30,125,130,'actor')}
  else{
  // Same apparent height for every rival: the box takes the source cell's own
@@ -57,7 +59,7 @@ function arena(i){
  // bottom edge; his head then lands where the concept sheet puts it.
  const SEAT={ring:203,lab:185,witch:200,outpost:180}
  // factory keeps the original portrait: its cut edge sits well under the rim
- const FEET=(roomName==='factory')?170:(split?(SEAT[roomName]||204):({vault:216,rental:232,arctic:204,broadcast:204}[roomName]||204))
+ const FEET=(roomName==='factory')?170:(split?(SEAT[roomName]||204):({vault:224}[roomName]||204))
  // The portraits are cropped tight to their subject, so the art's own right
  // edge lands inside the frame and slices the cape. Let him bleed 26px past
  // the screen edge instead: the crop is then off-frame and reads as a figure
@@ -69,8 +71,8 @@ function arena(i){
   const sh=HS[0],sw=Math.round(sh*three[1][0]/three[1][1])
   rival=spriteFit(roomName+'-hero',(roomName==='witch'?640:652)-sw,HS[1],sw,sh,'actor')
  }else{
-  const BX=(roomName==='factory')?596:roomName==='rental'?640:b>=7?638:666
-  const BH2=(roomName==='factory')?152:({rental:214}[roomName]||H)
+  const BX=(roomName==='factory')?596:roomName==='rental'?618:b>=7?638:666
+  const BH2=(roomName==='factory')?152:H
   const W2=Math.round(BH2*cell[3]/cell[4])
   rival=spriteFit('boss'+b,BX-W2,FEET-BH2,W2,BH2,'actor '+(b===4||b===5?'flip':''),'contain')
  }
@@ -86,10 +88,6 @@ function arena(i){
  rival.setAttribute('aria-label',(names[b]||'Rival')+': '+lines[b])
  rival.onmouseenter=rival.onfocus=()=>{talk.hidden=false;talk.style.display='block'}
  rival.onmouseleave=rival.onblur=()=>{talk.hidden=true;talk.style.display='none'}
- // The Cold War rooms ship as wall + desk only. The desk plate starts on the
- // table's own rim, so drawing it after the rival lets the rim cut his waist
- // instead of a straight sprite edge sitting on the felt.
- if(b>=7) sprite(roomName+'Desk',0,132,640,228)
  if(split){
   // far edge at 138, wide enough to span the frame, running off the bottom
   const ar=three[2][0]/three[2][1],tw=Math.max(700,Math.round(242*ar))
