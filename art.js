@@ -59,7 +59,7 @@ function arena(i){
  // bottom edge; his head then lands where the concept sheet puts it.
  const SEAT={ring:203,lab:185,witch:200,outpost:180}
  // factory keeps the original portrait: its cut edge sits well under the rim
- const FEET=(roomName==='factory')?170:(split?(SEAT[roomName]||204):({vault:224}[roomName]||204))
+ const FEET=(roomName==='factory')?170:(split?(SEAT[roomName]||204):({vault:206}[roomName]||204))
  // The portraits are cropped tight to their subject, so the art's own right
  // edge lands inside the frame and slices the cape. Let him bleed 26px past
  // the screen edge instead: the crop is then off-frame and reads as a figure
@@ -71,8 +71,8 @@ function arena(i){
   const sh=HS[0],sw=Math.round(sh*three[1][0]/three[1][1])
   rival=spriteFit(roomName+'-hero',(roomName==='witch'?640:652)-sw,HS[1],sw,sh,'actor')
  }else{
-  const BX=(roomName==='factory')?596:roomName==='rental'?618:b>=7?638:666
-  const BH2=(roomName==='factory')?152:H
+  const BX=(roomName==='factory')?596:roomName==='rental'?618:roomName==='vault'?654:b>=7?638:666
+  const BH2=(roomName==='factory')?152:roomName==='vault'?174:H
   const W2=Math.round(BH2*cell[3]/cell[4])
   rival=spriteFit('boss'+b,BX-W2,FEET-BH2,W2,BH2,'actor '+(b===4||b===5?'flip':''),'contain')
  }
