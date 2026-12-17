@@ -3,8 +3,8 @@ The demo build, now with the Cold War DLC. A complete, playable run from the mai
 **New in this build**
 
 - Cold War DLC: four rooms (Dead Air FM, Station Polar, Midnight Video, The Black Vault), four rivals, twenty cards in their own cold palette, and a hub that unlocks them in order
-- Capt. Riegel sits 20px lower in the vault, so his body meets the table
-- Mr. Tracking is pushed left, clear of the frame edge
+- Capt. Riegel is a touch smaller in the vault and sits up and to the right, clear of his own frame edge
+- Mr. Tracking is pushed 20px left, off the right edge of the shot
 - the opening comic is published as the repo's GitHub Pages site: https://noahisarider.github.io/WhatTheDeck/
 - the zine's crimson sky is painted into a canvas at load: posterised fBm clouds, noise-driven hatching, halftone that varies per cell, scratches, spatter and grain
 
