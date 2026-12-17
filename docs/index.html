@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Expired Beer &amp; Sour Pizza — A Short Story from WhatTheDeck</title>
-<meta name="description" content="Eight panels, one scroll. The opening comic of What the Deck?!">
+<title>Expired Beer &amp; Sour Pizza — Two Stories from WhatTheDeck</title>
+<meta name="description" content="Two stories, sixteen panels, one scroll. The comics of What the Deck?! and its Cold War DLC.">
 <style>
   :root{
     --panel-ratio: 370 / 505;
@@ -76,6 +76,26 @@
     animation:fall 2.4s ease-in-out infinite;
   }
   @keyframes fall{0%,100%{transform:translateY(-3px);opacity:.45}50%{transform:translateY(6px);opacity:.95}}
+
+  /* episode divider */
+  .chapter{
+    min-height:84vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:12px; text-align:center; padding:0 6vw;
+  }
+  .chapter .kicker{
+    margin:0; font:italic 700 13px/1 "Courier New",monospace; letter-spacing:6px; text-transform:uppercase;
+    color:#f0c9a8; opacity:.78; text-shadow:0 1px 6px #1a0308;
+  }
+  .chapter h2{
+    margin:0; max-width:min(940px,88vw);
+    font:italic 700 clamp(26px,5.4vw,58px)/1.05 Impact,"Haettenschweiler",sans-serif;
+    letter-spacing:1px; color:#f6dfc0;
+    text-shadow:0 3px 0 #3a0b12, 0 0 46px rgba(0,0,0,.55);
+  }
+  .chapter .sub{
+    margin:0; font:12px/1 "Courier New",monospace; letter-spacing:4px; text-transform:uppercase;
+    color:#e8b58f; opacity:.72;
+  }
 
   footer{
     min-height:52vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -266,9 +286,23 @@
   <section class="frame"><img src="panels/panel-7.jpg" alt="The two sit on a rooftop under the ruined moon." width="370" height="505" loading="lazy"></section>
   <section class="frame"><img src="panels/panel-8.jpg" alt="A pizza box and two cans: a card game for people who have nothing better to do." width="370" height="505" loading="lazy"></section>
 
+  <section class="chapter">
+    <p class="kicker">Episode Two</p>
+    <h2>Dead Men Don&rsquo;t Play Cards</h2>
+    <p class="sub">Cold War DLC</p>
+  </section>
+  <section class="frame"><img src="panels/ep2-1.jpg" alt="Title card: Dead Men Don't Play Cards, a Cold War radio starts broadcasting again." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/ep2-2.jpg" alt="This is Radio Vaterland: the Reich never died, it only changed frequency." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/ep2-3.jpg" alt="The signal leads north to a listening station buried in the ice." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/ep2-4.jpg" alt="A video shop that plays different versions of the end. Rewind?" width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/ep2-5.jpg" alt="Capt. Riegel and his guard at the Black Vault." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/ep2-6.jpg" alt="The fight in the vault: chains, vats and lightning." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/ep2-7.jpg" alt="The door closes and all that is left is silence." width="370" height="505" loading="lazy"></section>
+  <section class="frame"><img src="panels/ep2-8.jpg" alt="So... we saved the world? Nah. We just killed a few Nazis and stole their beer." width="370" height="505" loading="lazy"></section>
+
   <footer>
     <h1>Expired Beer &amp; Sour Pizza</h1>
-    <p>A short story from <a href="https://github.com/NoahIsARider/WhatTheDeck">What the Deck?!</a></p>
+    <p>Two stories from <a href="https://github.com/NoahIsARider/WhatTheDeck">What the Deck?!</a> and its Cold War DLC</p>
   </footer>
 </main>
 

@@ -125,7 +125,10 @@ Occasionally the game is interrupted by a commercial for a meat product. You may
 
 ## Read the opening comic
 
-The eight-panel opening comic is served as the repo's GitHub Pages site: **https://noahisarider.github.io/WhatTheDeck/**
+Two scroll comics are served as the repo's GitHub Pages site: **https://noahisarider.github.io/WhatTheDeck/**
+
+1. **Expired Beer & Sour Pizza** — the eight-panel opening comic
+2. **Dead Men Don't Play Cards** — the eight-panel Cold War episode, added with the DLC
 
 It lives in [`docs/`](docs/) (that folder is the whole published site, the game is not served there). Locally: `python -m http.server 8123 -d docs`.
 

@@ -14,7 +14,7 @@ with sync_playwright() as pw:
  def shot(name):
   p.mouse.move(10,704)
   p.wait_for_timeout(260)
-  p.screenshot(path='docs/screenshots/coldwar-'+str(n)+'.jpg',quality=94)
+  p.screenshot(path='docs/screenshots/coldwar-'+str(name)+'.jpg',quality=94)
   p.screenshot(path='review/cw-'+str(name)+'.png')
  shot('main')
  click('Cold War DLC')
@@ -50,4 +50,5 @@ with sync_playwright() as pw:
  assert not errors,errors
  print('All four chapters + challenge UI, reload, victory routing and replay passed')
  browser.close()
+
 
