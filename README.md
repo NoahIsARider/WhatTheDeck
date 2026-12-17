@@ -14,7 +14,7 @@ Browser build, no install, no account, no runtime AI service. Everything is draw
 
 A single-player deck duel. You start with 30 HP and 3 energy a turn, spend energy on cards, and win by clearing the rival's table and then hitting their heart. Some cards are *Reality Breakers*: play one and the duel stops being a card game, because the two of you now have to settle it with dice, a match-three board, a rhythm round, a pawn duel or a three-part negotiation.
 
-Eight rooms, eight sets of themed cards. Each house has its own five-card spread plus three extra cards built from that house's props, so the wrestler fights with submission holds and ring ropes, the leather room fights with gags and keys, the laboratory fights with petri dishes and containment breaches.
+Eight rooms, eight sets of themed cards, plus a four-room Cold War DLC with twenty more cards. Each house has its own five-card spread plus three extra cards built from that house's props, so the wrestler fights with submission holds and ring ropes, the leather room fights with gags and keys, the laboratory fights with petri dishes and containment breaches.
 
 | | |
 |---|---|
@@ -66,6 +66,39 @@ Vats, pipework and green light. The table is bolted to the floor.
 ![The Prophet's room](docs/screenshots/boss-6.jpg)
 
 Dust, dead neon and a signal from somewhere that stopped broadcasting years ago.
+
+## Cold War — the DLC
+
+Four more rooms, four more rivals, twenty more cards, and a card frame in its own cold palette. The hub picks up where the base run ends: a radio in the beer cooler starts calling Dog by name, and a trail of dead stations leads through a broadcast studio, an arctic listening post and a video shop to a Nazi remnant bunker.
+
+| | |
+|---|---|
+| ![Cold War hub](docs/screenshots/coldwar-hub.jpg) | ![Capt. Riegel in the vault](docs/screenshots/coldwar-vault.jpg) |
+| The Cold War hub: four stations, unlocked one at a time | Capt. Riegel, the Black Vault |
+
+### Otto Weiss — Dead Air FM
+
+![Otto Weiss](docs/screenshots/coldwar-broadcast.jpg)
+
+Reel-to-reel decks, a live microphone and a fugitive propagandist who has been broadcasting orders since 1945. His last listener is a machine.
+
+### Col. Volkov — Station Polar
+
+![Col. Volkov](docs/screenshots/coldwar-arctic.jpg)
+
+Radar, frost and a colonel who recorded tomorrow's news on a stolen tape. According to the forecast, you lose.
+
+### Mr. Tracking — Midnight Video
+
+![Mr. Tracking](docs/screenshots/coldwar-rental.jpg)
+
+Every returned cassette feeds the thing behind the counter another ending. Make this the last one.
+
+### Capt. Riegel — The Black Vault
+
+![Capt. Riegel](docs/screenshots/coldwar-vault.jpg)
+
+A swaggering guard captain, a vault door the size of a wall, and the spare key.
 
 ## Collection and deck building
 

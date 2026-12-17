@@ -14,7 +14,7 @@
   "build": {
     "appId": "deck.whatthe.deck",
     "productName": "WhatTheDeck",
-    "artifactName": "WhatTheDeck-${version}-portable.${ext}",
+    "artifactName": "WhatTheDeck-ColdWar-${version}-portable.${ext}",
     "directories": {
       "output": "dist-desktop",
       "buildResources": "desktop"
@@ -26,6 +26,7 @@
       "themes.js",
       "art.js",
       "ui.js",
+      "coldwar.js",
       "assets/**/*",
       "desktop/**/*",
       "!tests.js",
@@ -36,7 +37,7 @@
       "!dist/**/*",
       "!dist-desktop/**/*",
       "!Concepts/**/*",
-      "!*.md"
+      "RIGHTS.md"
     ],
     "win": {
       "target": [
@@ -51,7 +52,7 @@
       "signAndEditExecutable": false
     },
     "portable": {
-      "artifactName": "WhatTheDeck-${version}-portable.exe"
+      "artifactName": "WhatTheDeck-ColdWar-${version}-portable.exe"
     },
     "electronDist": "node_modules/electron/dist",
     "electronVersion": "33.4.11"

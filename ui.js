@@ -60,9 +60,11 @@ function panel(title,txt='',y=68,h=224,w=370){
    '<div style="font-size:calc(11px * var(--font));line-height:1.45;text-align:center">'+txt+'</div>')
  } else box(x,y,w,h,'panel','<div class=title>'+title+'</div>'+txt)
 }
+
 function menu(){
  reset(menu)
  ;[['Play',()=>beginMatch(-1)],['Boss Run',files],['Collection',()=>library(false)],['Options',()=>options(menu)],['Exit',quit]].forEach(([t,f],i)=>plank(i?40:31,[145,188,221,254,287][i],i?116:129,i?32:41,['▶  ','♛  ','♦  ','⚙  ','➜  '][i]+t,f,!i))
+ if(typeof coldHub==='function')coldButton()
  if(data.quick)plank(164,150,76,25,'Resume',()=>{run=null;m=data.quick;refresh()},true)
 }
 function quit(){reset(quit);panel('Off the air','<p>Progress saved. You can close this tab.</p>',110,135);plank(265,192,110,30,'Tune back in',menu)}
@@ -148,16 +150,17 @@ function select(){
 function cycle(n){let a=available();boss=a[(a.indexOf(boss)+n+a.length)%a.length];select()}
 function illustration(id){return 'card'+(atlas['card'+id]?id:cards[id].art)}
 function card(id,x,y,w,h,fn,extra='',count=''){
- let c=cards[id],a=btn(x,y,w,h,'<b>'+c.name+'</b><span class=art style="width:100%;height:49%;'+(id>=60&&id<95?paint(illustration(id)):paint(illustration(id),w-4,Math.round(h*0.49),'cover'))+'"></span><em>'+(c.atk?c.atk+' / '+c.hp+'  ':'')+c.effect+'</em><i>'+(scene===battle?cost(id):c.cost)+'</i>'+count,fn,'card '+(id>=60&&id<95?'house ':'')+extra,c.name+' / '+c.effect)
+ let c=cards[id],a=btn(x,y,w,h,'<b>'+c.name+'</b><span class=art style="width:100%;height:49%;'+((c.cold||id>=60&&id<95)?paint(illustration(id)):paint(illustration(id),w-4,Math.round(h*0.49),'cover'))+'"></span><em>'+(c.atk?c.atk+' / '+c.hp+'  ':'')+c.effect+'</em><i>'+(scene===battle?cost(id):c.cost)+'</i>'+count,fn,'card '+((c.cold||id>=60&&id<95)?'house ':'')+extra,c.name+' / '+c.effect)
  a.title=c.type+' • '+c.name+' • '+c.effect;return a
 }
-function library(build=false,back=menu){
- draft=data.deck.slice();filter='All';page=0;edit=build
+function library(build=false,back=menu,initialFilter="All"){
+ draft=data.deck.slice();filter=initialFilter;page=0;edit=build
  function show(){
  reset(show,5);box(119,45,504,280,'poster');sprite('duo',-8,258,143,117,'actor').style.cssText+=';z-index:40'
  sprite(edit?'Build Deck':'Card Collection',151,2,279,40)
- let ids=cards.map((c,i)=>i).filter(i=>filter==='All'||filter==='Deck'&&draft.includes(i)||cards[i].type===filter)
+ let ids=cards.map((c,i)=>i).filter(i=>filter==='Cold War'?cards[i].cold:filter==='All'||filter==='Deck'&&draft.includes(i)||cards[i].type===filter)
  ;['All','Units','Actions','Reality','Rules','Deck'].forEach((v,i)=>plank(131+i*81,51,76,19,v,()=>{filter=v;page=0;show()},v===filter))
+ if(typeof coldHub==='function')plank(6,edit?275:183,104,26,'Cold War',()=>{filter='Cold War';page=0;show()},true)
  const cols=edit?4:5,per=cols*2
  page=Math.min(page,Math.max(0,Math.ceil(ids.length/per)-1));ids.slice(page*per,page*per+per).forEach((id,j)=>{
  let n=draft.filter(i=>i===id).length
@@ -256,7 +259,7 @@ function battle(){
  if(m.phase==='deal'){
  box(158,104,320,20,'hint',m.boss<0?'Opening hand  /  Swap all five once?':'House hand  /  Swap for your own deck?')
  plank(187,198,107,23,'Mulligan',()=>{mulligan();refresh()})
- plank(344,198,107,23,'Keep',()=>{delete m.reserve;m.phase='play';refresh()},true)
+ plank(364,197,107,22,'Keep',()=>{delete m.reserve;m.phase='play';refresh()},true)
  }else if(m.phase==='discard')box(199,204,239,21,'tag gold','Discard one card')
  else if(m.phase==='play'){
  if(!live){info.hidden=false;info.innerText='Rival is thinking…';timer=setTimeout(()=>{m.note='';ai();refresh()},650)}
@@ -310,6 +313,7 @@ function mode(){
  strip(150,96,110,24,'You '+g.a)
  strip(380,96,110,24,g.b+' Rival')
  strip(158,318,324,24,g.msg||'No time limit.')
+ if(c.cold){coldRender(g,go);return}
  if(g.id>=60&&g.id<95){renderThemeMode(g,go);return}
  if(g.id===95){
   ;['Left','Up','Down','Right'].forEach((t,i)=>{
@@ -365,6 +369,7 @@ function mode(){
  if(g.id===13){box(186,139,263,28,'tag','Place '+(3-g.n)+' more tokens');['Cash','Dignity','Couch'].forEach((t,i)=>btn(161+i*106,187,99,55,t+'<br>'+g.bets[i],()=>go(i),'pink'));btn(212,260,100,32,'Reset',()=>go(3));plank(323,260,100,32,'Deal',()=>go(4),true).disabled=g.n!==3}
 }
 function result(){
+ if(run?.cold)return coldResult()
  let win=m.result===1
  stage.replaceChildren()
  sprite(['den','ring','warden','lab','witch','office','factory','outpost'][m.boss+1]||'den',0,0,640,360)
@@ -404,6 +409,7 @@ function removeOne(page=0){
  plank(386,305,86,29,'Next',()=>removeOne(page+1)).disabled=page+1>=pages
  plank(486,305,86,29,'Skip',()=>{run.trim=false;save();select()},true)
 }
+if(typeof coldInstall==='function')coldInstall()
 function credits(){reset(credits);panel('What the Deck?!','Original concept and story by the creator.<br>Game implementation by Codex. AI-assisted artwork.',80,197);plank(256,218,128,30,'Main menu',menu)}
 document.onkeydown=e=>{
  if(e.key==='Escape'){
@@ -414,6 +420,8 @@ document.onkeydown=e=>{
  if(scene===battle&&sel<0&&m.phase==='play'&&!(m.t%2)&&e.key.toLowerCase()===data.key){end();refresh()}
 }
 menu()
+
+
 
 
 

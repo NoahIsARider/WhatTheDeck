@@ -29,7 +29,7 @@ function spriteFit(name,x,y,w,h,c='',fit='cover'){let a=box(x,y,w,h,'art '+c);a.
 function plank(x,y,w,h,t,f,gold=false){let a=btn(x,y,w,h,t,f,'plank');let key=t.replace(/^[^A-Za-z]+/,'');if(lettering.includes(key))return inkLabel(a,key);a.style.cssText+=';'+paint(gold?'yellow':'rose');return a}
 function arena(i){
  const b=i?m.boss:-1
- const roomName=['den','ring','warden','lab','witch','office','factory','outpost'][b+1]
+ const roomName=['den','ring','warden','lab','witch','office','factory','outpost','broadcast','arctic','rental','vault'][b+1]
  // A room ships three layers cut from its concept sheet (background, rival,
  // table). When all three exist the room is composited instead of drawn flat.
  const three=SHEETS3[roomName]
@@ -37,7 +37,8 @@ function arena(i){
  // alone on transparency. The rival is drawn between them, so the oval edge -
  // not a straight patch - is what hides him.
  const split=!!three
- sprite(split?roomName+'-bg':roomName,0,0,640,360)
+ if(b>=7) sprite(roomName+'Wall',0,0,640,132)
+ else sprite(split?roomName+'-bg':roomName,0,0,640,360)
  if(!i){sprite('dog',12,34,150,127,'actor');sprite('rabbit',474,30,125,130,'actor')}
  else{
  // Same apparent height for every rival: the box takes the source cell's own
@@ -56,7 +57,7 @@ function arena(i){
  // bottom edge; his head then lands where the concept sheet puts it.
  const SEAT={ring:203,lab:185,witch:200,outpost:180}
  // factory keeps the original portrait: its cut edge sits well under the rim
- const FEET=(roomName==='factory')?170:(split?(SEAT[roomName]||204):204)
+ const FEET=(roomName==='factory')?170:(split?(SEAT[roomName]||204):({vault:216,rental:232,arctic:204,broadcast:204}[roomName]||204))
  // The portraits are cropped tight to their subject, so the art's own right
  // edge lands inside the frame and slices the cape. Let him bleed 26px past
  // the screen edge instead: the crop is then off-frame and reads as a figure
@@ -68,8 +69,8 @@ function arena(i){
   const sh=HS[0],sw=Math.round(sh*three[1][0]/three[1][1])
   rival=spriteFit(roomName+'-hero',(roomName==='witch'?640:652)-sw,HS[1],sw,sh,'actor')
  }else{
-  const BX=(roomName==='factory')?596:666
-  const BH2=(roomName==='factory')?152:H
+  const BX=(roomName==='factory')?596:roomName==='rental'?640:b>=7?638:666
+  const BH2=(roomName==='factory')?152:({rental:214}[roomName]||H)
   const W2=Math.round(BH2*cell[3]/cell[4])
   rival=spriteFit('boss'+b,BX-W2,FEET-BH2,W2,BH2,'actor '+(b===4||b===5?'flip':''),'contain')
  }
@@ -85,6 +86,10 @@ function arena(i){
  rival.setAttribute('aria-label',(names[b]||'Rival')+': '+lines[b])
  rival.onmouseenter=rival.onfocus=()=>{talk.hidden=false;talk.style.display='block'}
  rival.onmouseleave=rival.onblur=()=>{talk.hidden=true;talk.style.display='none'}
+ // The Cold War rooms ship as wall + desk only. The desk plate starts on the
+ // table's own rim, so drawing it after the rival lets the rim cut his waist
+ // instead of a straight sprite edge sitting on the felt.
+ if(b>=7) sprite(roomName+'Desk',0,132,640,228)
  if(split){
   // far edge at 138, wide enough to span the frame, running off the bottom
   const ar=three[2][0]/three[2][1],tw=Math.max(700,Math.round(242*ar))
@@ -210,4 +215,19 @@ sheets.sides=[1374,1145]
 for(let i=0;i<30;i++){
  const y=[0,243,476,714,927,1145],j=Math.floor(i/6)
  atlas[i<23?'card'+(95+i):['crown','stone0','stone1','stone2','check','heart','bolt'][i-23]]=['sides',i%6*229+4,y[j]+4,221,y[j+1]-y[j]-8]
+}
+Object.assign(sheets,{cwLogo:[2172,724],cwRooms:[965,1629],cwVillains:[2172,724],cwCards:[1619,971],cwCaptain:[1374,1145],cwVault:[1672,940]})
+Object.assign(atlas,{
+ boss7:['cwVillains',0,0,707,723],boss8:['cwVillains',719,0,708,723],boss9:['cwVillains',1430,0,742,723],boss10:['cwCaptain',0,0,1374,1145],
+ broadcast:['cwRooms',0,0,965,536],arctic:['cwRooms',0,544,965,536],rental:['cwRooms',0,1089,965,538],vault:['cwVault',0,0,1672,632]
+})
+;[[0,365,668,958,1286,1619],[0,354,668,966,1283,1619],[0,349,655,974,1287,1619],[0,339,671,1003,1335,1672]].forEach((x,row)=>{
+ let y=[0,352,656,645][row],end=[345,648,969,936][row]
+ for(let i=0;i<5;i++)atlas['card'+(118+row*5+i)]=[row===3?'cwVault':'cwCards',x[i]+4,y+2,x[i+1]-x[i]-8,end-y-4]
+})
+
+for(const [sceneName,edge] of Object.entries({broadcast:259,arctic:262,rental:264,vault:369})){
+ const [file,x,y,w,h]=atlas[sceneName]
+ atlas[sceneName+'Wall']=[file,x,y,w,edge]
+ atlas[sceneName+'Desk']=[file,x,y+edge,w,h-edge]
 }

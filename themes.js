@@ -88,7 +88,7 @@ houseExtras.forEach((rows,theme)=>rows.forEach(([name,cost,effect,art])=>{
 // Reuse matching cards first. Only this encounter has the borrowed spread.
 // A mulligan restores the five displaced cards to the player's draw pile.
 function houseHand(pool,boss){
-  const hand=houseCards[boss].map((_,i)=>60+5*boss+i)
+  const hand=boss>=7?coldSpread(boss):houseCards[boss].map((_,i)=>60+5*boss+i)
   m.reserve=[]
   for(const id of hand){
     let index=pool.indexOf(id)
@@ -100,6 +100,7 @@ function houseHand(pool,boss){
 }
 
 function bossDeck(boss){
+  if(boss>=7)return coldDeck(boss)
   // 18 fighters, eight different house cards, a second signature show
   // and three tactics. The rival never looks at the player's deck.
   const cast=[
@@ -119,6 +120,7 @@ function bossDeck(boss){
 }
 
 function resolveTheme(id,p,q){
+  if(cards[id].cold)return coldAction(id,p,q)
   const f=p.u[0],r=q.u[0],atk=u=>u.atk??cards[u.id].atk
   const spawn=(card,attack,hp)=>{
     if(p.u.length<3)p.u.push({id:card,atk:attack,hp,ready:false,token:true})
@@ -481,7 +483,8 @@ function renderThemeMode(g,go){
 function houseTable(boss){
   const [first,second,enemy]=[
     [21,37,25],[22,33,41],[30,23,34],[24,55,26],
-    [31,49,50],[34,47,44],[39,27,32]
+    [31,49,50],[34,47,44],[39,27,32],
+    [59,27,49],[22,54,50],[56,28,34],[21,33,22]
   ][boss]
   const guest=(id,atk,hp)=>({id,atk,hp,token:true,ready:false})
   m.p[0].u=[guest(first,4,5),guest(second,4,5)]

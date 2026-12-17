@@ -228,6 +228,7 @@ function challenge(id){
  if(!breaker(id)||id===20)return
  let g=m.g={id,a:0,b:0,n:0,msg:'',bets:[0,0,0],cpu:[0,0,0]}
  m.phase='reveal'
+ if(cards[id].cold){coldEnter(g);return}
  if(id>=60&&id<95){enterTheme(g);return}
  if(id===95){g.seq=Array.from({length:12},()=>rand(4))}
  if(id===96){g.bd=[1,1,1,0,0,0,-1,-1,-1];g.sel=null;g.msg='Tap a pawn, then a lit square.'}
@@ -246,6 +247,7 @@ function act(i){
  let g=m.g,{id}=g
  if(i>({9:2,10:36,11:1,12:2,13:4,95:3,96:89}[id]??2))return
  if(id===9&&i<2&&!g.left||id===10&&i===36&&!g.shuffle||id===13&&i===4&&g.n!==3)return
+ if(cards[id].cold&&!coldStep(g,i))return
  if(id>=60&&id<95&&!stepTheme(g,i))return
  if(id===95){
  if(i===g.seq[g.n]){g.a++;g.msg='Hit. Bar '+(g.n+1)+' landed.'}
@@ -297,7 +299,7 @@ function act(i){
    const value=(side?g.b>g.a:g.a>g.b)?4:2
    const name=side?'Rival':'You'
    if(p.u.length<3){
-     const id=[37,33,30,55,49,34,39][m.boss]
+     const id=[37,33,30,55,49,34,39,59,50,34,22][m.boss]
      p.u.push({id,atk:value,hp:value,token:true,ready:false})
      g.msg+=' / '+name+' +'+value+'/'+value
    }else{
