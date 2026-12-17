@@ -1,36 +1,22 @@
-Demo build. A complete, playable run from the main menu to the final rival. The paid version will add the rest of the card pool and more content on top of this build.
+The demo build, now with the Cold War DLC. A complete, playable run from the main menu through all eight base rooms and the four DLC stations to the ending.
 
-**In this build**
+**New in this build**
 
-- eight rooms, each with its own art, table and themed card spread, one per rival
-- 118 cards, deck building, collection browser with filters
-- seven-page opening comic on torn paper plates
-- five Reality Breaker mini-games plus 35 themed challenges, every one implemented
-- options with save export and import
-
-**What changed in this pass**
-
-- five battle rooms are composited from three plates cut out of their own concept sheets: the room with no table and no character, the rival alone with the torso running past the frame, and the table alone on transparency. The table's own silhouette hides the rival's waist, so there are no masks, straight cuts or floating busts
-- the factory keeps its original Experiment portrait, shrunk and raised, on a new background plate and a lower steel table
-- the default duel's dog and rabbit are smaller, and the dog and rabbit are drawn in front of the boss select panel
-- comic captions sit on generated white torn paper with ink smudges and cracks
+- Cold War DLC: four rooms (Dead Air FM, Station Polar, Midnight Video, The Black Vault), four rivals, twenty cards in their own cold palette, and a hub that unlocks them in order
+- the Cold War rooms are drawn as wall + desk plates, and the desk now composites in front of the rival, so the table's own rim cuts him off instead of a straight sprite edge sitting on the felt
+- Capt. Riegel sits lower in the vault; Mr. Tracking is pushed left and scaled so his cell edge stays off frame
+- the opening comic is published as the repo's GitHub Pages site: https://noahisarider.github.io/WhatTheDeck/
+- the zine's crimson sky is painted into a canvas at load: posterised fBm clouds, noise-driven hatching, halftone that varies per cell, scratches, spatter and grain
 
 **Downloads**
 
-- `WhatTheDeck-1.0.0-portable.exe` — Windows, single file, double-click, nothing to install
-- `WhatTheDeck-v1.0.0-demo.zip` — the same build as a plain web folder (`python -m http.server 8099`)
-
-**Run it (web build)**
-
-```sh
-python -m http.server 8099
-# open http://127.0.0.1:8099/
-```
+- `WhatTheDeck-ColdWar-1.1.0-portable.exe` — Windows, single file, double-click, nothing to install
+- `WhatTheDeck-v1.1.0.zip` — the same build as a plain web folder (`python -m http.server 8099`)
 
 **Checks**
 
-`node tests.js` -> 28 checks passed. `node scripts/harness.mjs` -> 232 atlas entries over 55 sheets, all rects inside their sheets.
+`node tests.js` -> 28 checks passed. `node coldwar-tests.js` -> all seeded paths passed.
 
 **Not in this build**
 
-The card pool is roughly half the design sheet, the card-removal screen is still plain text, the result screen does not report damage or turn counts, and the build has not had a full human playtest. See TODO.md.
+The card-removal screen is still plain text, the result screen does not report damage or turn counts, and the build has not had a full human playtest. See TODO.md.
