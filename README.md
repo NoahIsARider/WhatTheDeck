@@ -1,12 +1,15 @@
 # What the Deck?!
+<img width="2172" height="724" alt="What The DECK_! Pizza Noir" src="https://github.com/user-attachments/assets/20385aa4-16d4-4b78-b067-d21883771ae6" />
 
-![The default duel: a dog, a rabbit and a table](docs/screenshots/battle.jpg)
+
 
 A grubby little card game about a dog, a rabbit and a world that broke. Play cards, start a fight, accidentally start a date, and let a single die roll decide who owns the ruins.
 
 Browser build, no install, no account, no runtime AI service. Everything is drawn from hand-inked raster art that ships with the game.
 
 **[Play it locally](#run-it)** · [Card list](Game_Design.md) · [Art acceptance notes](VISUAL.md) · [Rules QA](QA.md) · [Open work](TODO.md)
+
+![The default duel: a dog, a rabbit and a table](docs/screenshots/battle.jpg)
 
 ---
 
