@@ -142,7 +142,7 @@ Two wordless-ish, eight-panel comics ship with the game as PDFs:
 - [`comics/expired-beer-and-sour-pizza.pdf`](comics/expired-beer-and-sour-pizza.pdf) — Episode One: how the dog, the rabbit and the table came to be
 - [`comics/dead-men-dont-play-cards.pdf`](comics/dead-men-dont-play-cards.pdf) — Episode Two: the Cold War DLC in eight panels
 
-Each PDF is a cover plus the eight panels, one panel per page, cut from the original 1536x1024 concept spread.
+Each PDF is the eight panels, one per page, cut from the original 1536x1024 concept spread. The first panel is the title card, as drawn in the art.
 
 ## Desktop build
 
