@@ -135,14 +135,14 @@ Playing a Reality card turns the duel into something else. The card decides whic
 
 Occasionally the game is interrupted by a commercial for a meat product. You may take the healing or the card, not both.
 
-## Read the opening comic
+## The comics
 
-Two scroll comics are served as the repo's GitHub Pages site: **https://noahisarider.github.io/WhatTheDeck/**
+Two wordless-ish, eight-panel comics ship with the game as PDFs:
 
-1. **Expired Beer & Sour Pizza** — the eight-panel opening comic
-2. **Dead Men Don't Play Cards** — the eight-panel Cold War episode, added with the DLC
+- [`comics/expired-beer-and-sour-pizza.pdf`](comics/expired-beer-and-sour-pizza.pdf) — Episode One: how the dog, the rabbit and the table came to be
+- [`comics/dead-men-dont-play-cards.pdf`](comics/dead-men-dont-play-cards.pdf) — Episode Two: the Cold War DLC in eight panels
 
-It lives in [`docs/`](docs/) (that folder is the whole published site, the game is not served there). Locally: `python -m http.server 8123 -d docs`.
+Each PDF is a cover plus the eight panels, one panel per page, cut from the original 1536x1024 concept spread.
 
 ## Desktop build
 
