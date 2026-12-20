@@ -1,8 +1,8 @@
 {
   "name": "what-the-deck",
   "productName": "What the Deck",
-  "version": "1.1.0",
-  "description": "What the Deck?! - a grubby card duel across eight rooms",
+  "version": "1.2.0",
+  "description": "What the Deck?! - Midnight Cinema and Cold War",
   "author": "NoahIsARider",
   "license": "UNLICENSED",
   "private": true,
@@ -14,7 +14,7 @@
   "build": {
     "appId": "deck.whatthe.deck",
     "productName": "WhatTheDeck",
-    "artifactName": "WhatTheDeck-ColdWar-${version}-portable.${ext}",
+    "artifactName": "WhatTheDeck-MidnightCinema-${version}-portable.${ext}",
     "directories": {
       "output": "dist-desktop",
       "buildResources": "desktop"
@@ -27,6 +27,7 @@
       "art.js",
       "ui.js",
       "coldwar.js",
+      "cinema.js",
       "assets/**/*",
       "desktop/**/*",
       "!tests.js",
@@ -52,7 +53,7 @@
       "signAndEditExecutable": false
     },
     "portable": {
-      "artifactName": "WhatTheDeck-ColdWar-${version}-portable.exe"
+      "artifactName": "WhatTheDeck-MidnightCinema-${version}-portable.exe"
     },
     "electronDist": "node_modules/electron/dist",
     "electronVersion": "33.4.11"

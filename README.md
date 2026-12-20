@@ -10,6 +10,15 @@ Browser build, no install, no account, no runtime AI service. Everything is draw
 
 ---
 
+## Midnight Cinema
+
+Open **Collection → Cinema** to browse 24 original cult-film posters. Select any poster to see its rules. **Load Deck** puts the complete 30-card lineup into the editor. **Save Deck** replaces your active deck.
+
+![Midnight Cinema, reel one](docs/screenshots/midnight-1.jpg)
+![Midnight Cinema, reel two](docs/screenshots/midnight-2.jpg)
+
+Build a discard pile for High Priest and Final Cut, or pair Ronin with Reverse to attack twice. The browser build includes 162 distinct cards across the base game, Cold War and Midnight Cinema.
+
 ## What it is
 
 A single-player deck duel. You start with 30 HP and 3 energy a turn, spend energy on cards, and win by clearing the rival's table and then hitting their heart. Some cards are *Reality Breakers*: play one and the duel stops being a card game, because the two of you now have to settle it with dice, a match-three board, a rhythm round, a pawn duel or a three-part negotiation.
@@ -104,7 +113,7 @@ A swaggering guard captain, a vault door the size of a wall, and the spare key.
 
 ![Collection](docs/screenshots/collection.jpg)
 
-118 cards in the collection at the moment, five per page row, filterable. The build screen keeps a live deck list beside the grid:
+162 cards in the collection at the moment, five per page row, filterable. The build screen keeps a live deck list beside the grid:
 
 ![Build deck](docs/screenshots/build-deck.jpg)
 
@@ -134,7 +143,7 @@ It lives in [`docs/`](docs/) (that folder is the whole published site, the game 
 
 ## Desktop build
 
-The Windows release ships a single portable executable: `WhatTheDeck-1.0.0-portable.exe`. Double-click it, no install, no browser needed. The window is 1280x720, F11 toggles full screen, F12 opens the developer console.
+The Windows release ships a single portable executable: `WhatTheDeck-MidnightCinema-1.2.0-portable.exe`. Double-click it, no install, no browser needed. The window is 1280x720, F11 toggles full screen, F12 opens the developer console.
 
 It is an Electron shell around the same page in `index.html`, so the web build and the exe are always the same game. To rebuild it:
 

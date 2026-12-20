@@ -150,17 +150,18 @@ function select(){
 function cycle(n){let a=available();boss=a[(a.indexOf(boss)+n+a.length)%a.length];select()}
 function illustration(id){return 'card'+(atlas['card'+id]?id:cards[id].art)}
 function card(id,x,y,w,h,fn,extra='',count=''){
- let c=cards[id],a=btn(x,y,w,h,'<b>'+c.name+'</b><span class=art style="width:100%;height:49%;'+((c.cold||id>=60&&id<95)?paint(illustration(id)):paint(illustration(id),w-4,Math.round(h*0.49),'cover'))+'"></span><em>'+(c.atk?c.atk+' / '+c.hp+'  ':'')+c.effect+'</em><i>'+(scene===battle?cost(id):c.cost)+'</i>'+count,fn,'card '+((c.cold||id>=60&&id<95)?'house ':'')+extra,c.name+' / '+c.effect)
- a.title=c.type+' • '+c.name+' • '+c.effect;return a
+ let c=cards[id],a=btn(x,y,w,h,'<b>'+c.name+'</b><span class=art style="width:100%;height:49%;'+((c.film!=null||c.cold||id>=60&&id<95)?paint(illustration(id)):paint(illustration(id),w-4,Math.round(h*0.49),'cover'))+'"></span><em>'+(c.atk?c.atk+' / '+c.hp+'  ':'')+c.effect+'</em><i>'+(scene===battle?cost(id):c.cost)+'</i>'+count,fn,'card '+((c.film!=null||c.cold||id>=60&&id<95)?'house ':'')+extra,c.name+' / '+c.effect)
+ if(c.film!=null)a.classList.add('filmcard');a.title=c.type+' • '+c.name+' • '+c.effect;return a
 }
-function library(build=false,back=menu,initialFilter="All"){
- draft=data.deck.slice();filter=initialFilter;page=0;edit=build
+function library(build=false,back=menu,initialFilter="All",preset=data.deck){
+ draft=preset.slice();filter=initialFilter;page=0;edit=build
  function show(){
  reset(show,5);box(119,45,504,280,'poster');sprite('duo',-8,258,143,117,'actor').style.cssText+=';z-index:40'
  sprite(edit?'Build Deck':'Card Collection',151,2,279,40)
- let ids=cards.map((c,i)=>i).filter(i=>filter==='Cold War'?cards[i].cold:filter==='All'||filter==='Deck'&&draft.includes(i)||cards[i].type===filter)
+ let ids=cards.map((c,i)=>i).filter(i=>filter==='Cinema'?cards[i].film!=null:filter==='Cold War'?cards[i].cold:filter==='All'||filter==='Deck'&&draft.includes(i)||cards[i].type===filter)
  ;['All','Units','Actions','Reality','Rules','Deck'].forEach((v,i)=>plank(131+i*81,51,76,19,v,()=>{filter=v;page=0;show()},v===filter))
  if(typeof coldHub==='function')plank(6,edit?275:183,104,26,'Cold War',()=>{filter='Cold War';page=0;show()},true)
+ if(typeof cinema==='function'&&!edit)plank(6,216,104,29,'Cinema',()=>cinema(),true)
  const cols=edit?4:5,per=cols*2
  page=Math.min(page,Math.max(0,Math.ceil(ids.length/per)-1));ids.slice(page*per,page*per+per).forEach((id,j)=>{
  let n=draft.filter(i=>i===id).length
@@ -169,7 +170,7 @@ function library(build=false,back=menu,initialFilter="All"){
  stage.replaceChildren()
  sprite('felt',0,0,640,360);box(0,0,640,360,'shade')
  panel(cards[id].name,cards[id].effect,41,277)
- sprite(illustration(id),248,115,144,144)
+ sprite(illustration(id),cards[id].film!=null?266:248,115,cards[id].film!=null?108:144,144)
  plank(260,271,120,27,'Back',show)
  return
  }

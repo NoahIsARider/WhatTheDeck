@@ -143,6 +143,7 @@ function play(i,j){
  p.e-=cost(id);p.h.splice(i,1);m.log.push(c.name)
  if(c.atk)deploy(id,p,q)
  else p.bin.push(id)
+ if(c.film!=null)projectFilm(c.film,p,q)
  if(id===5)hit(q.u[j],2)
  if(id===6)hit(p,-4)
  if(id===7){draw(p);draw(p);if(p.h.length){if(m.t%2)p.bin.push(p.h.pop());else m.phase='discard'}}
