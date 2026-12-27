@@ -27,11 +27,28 @@ content described below** — not by the MIT License, not by a fork, not by a co
 - the design documents — `Game_Design.md`, `VISUAL.md`, `CONTENT-REVIEW.md`, `QA.md`, `TODO.md`,
   `RELNOTES.md` — and the room and theme data in `themes.js`
 
+**Gameplay and rules design** (my own design — the way the game plays is my work)
+
+- the design of the duel: the turn and the room structure, the eight rooms, how a fight is won, the
+  single die, the collection and deck-building, the rewards and the run flow
+- the card pool and the card design — the card names, costs, effects and the interactions between
+  them — and the exact wording of the rules
+- the Reality Breakers and the Cold War expansion's rule design
+- every boss's mechanics: El Campeón, the Warden, Dr. Ozymandus, Madame Agatha, The Executive, The
+  Experiment, The Prophet, Otto Weiss, Col. Volkov, Mr. Tracking and Capt. Riegel
+- the names: What the Deck?!, the room names, the card names, the boss names and the comic titles
+
+The game's design is the author's original work and is claimed here as the author's own creative
+work, separately from the copyright in the text and the art described above.
+
 ## What you may not do
 
 No license is granted. Without written permission from the author you may not:
 
 - copy, reproduce, publish, redistribute or sell any of it;
+- copy the rules or the design — no clone, remake, re-implementation, port, reskin, fan game or web
+  clone of this game's duel, card set, room structure or bosses, whether the code is rewritten, the
+  art redrawn or the rules reworded;
 - include it in another game, app, template, dataset, course or collection, or release it under
   another name or as a reskin;
 - modify it, recolour it, crop it, redraw it or create derivative works from it;
