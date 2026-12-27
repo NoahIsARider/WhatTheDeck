@@ -5,13 +5,31 @@
 
 A grubby little card game about a dog, a rabbit and a world that broke. Play cards, start a fight, accidentally start a date, and let a single die roll decide who owns the ruins.
 
-Browser build, no install, no account, no runtime AI service. Everything is drawn from hand-inked raster art that ships with the game.
+Play offline in a browser or use the Windows portable build. All artwork ships with the game, including AI-generated illustrations for Night Shift.
 
 **[Play it locally](#run-it)** · [Card list](Game_Design.md) · [Art acceptance notes](VISUAL.md) · [Rules QA](QA.md) · [Open work](TODO.md)
 
 ![The default duel: a dog, a rabbit and a table](docs/screenshots/battle.jpg)
 
 ---
+
+## Night Shift
+
+Dog takes a free bite of a burger. The receipt says he bought Tuesday. Now the tax office wants seven nights of back payments, and the only witness is a television with a missing tape.
+
+**[Download the demo](https://github.com/NoahIsARider/WhatTheDeck/releases/tag/v1.3.0-demo)** and choose **Night Shift** on the main menu. Follow the yellow road through five stops, starting at the Mall of Doom. Each victory saves your progress separately from Boss Run.
+
+![The route from the ruined mall through Dream Tax and police headquarters to the lunar baggage depot](docs/screenshots/night-map.jpg)
+
+Fight 15 local rivals and four bosses across eight tables. Starting in round three, each table changes the rules every other round. Max Deduct takes two HP per audit. On the moon, low gravity chips away at every unit on both sides.
+
+| Mall of Doom · Protein Duke | Dream Tax · Max Deduct |
+| --- | --- |
+| ![The Duke behind his barbell table](docs/screenshots/night-duke.jpg) | ![Max at the gold calculator table](docs/screenshots/night-tax.jpg) |
+| **Guilty Again · Ghostwriter** | **Lost & Found · Lost Coach** |
+| ![Rabbit's double in court](docs/screenshots/night-court.jpg) | ![Lost Coach in the luggage warehouse](docs/screenshots/night-coach.jpg) |
+
+![Dr. Eclipse at the final table on the moon](docs/screenshots/night-moon.jpg)
 
 ## Midnight Cinema
 
@@ -146,7 +164,7 @@ Each PDF is the eight panels, one per page, cut from the original 1536x1024 conc
 
 ## Desktop build
 
-The Windows release ships a single portable executable: `WhatTheDeck-MidnightCinema-1.2.0-portable.exe`. Double-click it, no install, no browser needed. The window is 1280x720, F11 toggles full screen, F12 opens the developer console.
+Double-click `WhatTheDeck-NightShift-1.3.0-portable.exe` to play on Windows. The window is 1280x720, F11 toggles full screen, F12 opens the developer console.
 
 It is an Electron shell around the same page in `index.html`, so the web build and the exe are always the same game. To rebuild it:
 

@@ -63,6 +63,7 @@ function panel(title,txt='',y=68,h=224,w=370){
 
 function menu(){
  reset(menu)
+ if(typeof nightButton==='function')nightButton()
  ;[['Play',()=>beginMatch(-1)],['Boss Run',files],['Collection',()=>library(false)],['Options',()=>options(menu)],['Exit',quit]].forEach(([t,f],i)=>plank(i?40:31,[145,188,221,254,287][i],i?116:129,i?32:41,['▶  ','♛  ','♦  ','⚙  ','➜  '][i]+t,f,!i))
  if(typeof coldHub==='function')coldButton()
  if(data.quick)plank(164,150,76,25,'Resume',()=>{run=null;m=data.quick;refresh()},true)
@@ -206,14 +207,16 @@ function refresh(){
  save();battle()
 }
 function battle(){
- reset(battle,rooms[m.boss]||0)
+ if(m.night!=null)nightArena()
+ else reset(battle,rooms[m.boss]||0)
+ const rival=m.night!=null?nightCast[m.night][0]:names[m.boss]||'Rival'
  let [p,q]=m.p,live=m.phase==='play'&&!(m.t%2),target=unit>=0||p.h[sel]===5
  if(active(18))stage.classList.add('cheap');if(m.phase==='deal')stage.classList.add('opening')
  if(['game','reveal','score','ad','choose'].includes(m.phase)){
  
  mode()
  box(6,7,115,28,'tag ink stat','You ♥ '+p.hp)
- box(504,7,131,28,'tag ink small',(names[m.boss]||'Rival')+' ♥ '+q.hp)
+ box(504,7,131,28,'tag ink small',rival+' ♥ '+q.hp)
  plank(554,313,74,28,'Pause',pause)
  return
  }
@@ -226,7 +229,7 @@ function battle(){
  box(5,1,72,31,'tag rip','YOU').style.cssText+=';'+paint('scrap');box(5,29,76,27,'tag ink stat','♥ '+p.hp)
  box(m.boss<0?5:85,m.boss<0?59:6,71,23,'tag ink stat','ϟ '+p.e+' / '+Math.min(6,3+(m.t>>1)))
  let rx=m.boss<0?560:347
- let ribbon=box(rx,2,m.boss<0?78:119,29,'tag rip',names[m.boss]||'Rival')
+ let ribbon=box(rx,2,m.boss<0?78:119,29,'tag rip',rival)
  ribbon.style.cssText+=';'+paint('scrap')
  btn(rx+5,30,69,26,'♥ '+q.hp,()=>{if(unit>=0&&!q.u.length){attack(unit,-1);refresh()}},'ink stat '+(unit>=0&&!q.u.length?'glow':''))
  btn(578,249,49,20,'Pause',pause,'small')
@@ -370,6 +373,7 @@ function mode(){
  if(g.id===13){box(186,139,263,28,'tag','Place '+(3-g.n)+' more tokens');['Cash','Dignity','Couch'].forEach((t,i)=>btn(161+i*106,187,99,55,t+'<br>'+g.bets[i],()=>go(i),'pink'));btn(212,260,100,32,'Reset',()=>go(3));plank(323,260,100,32,'Deal',()=>go(4),true).disabled=g.n!==3}
 }
 function result(){
+ if(m.night!=null)return nightResult()
  if(run?.cold)return coldResult()
  let win=m.result===1
  stage.replaceChildren()

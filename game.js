@@ -87,6 +87,7 @@ function begin(){
  if(p.tax){p.e=Math.max(0,p.e-p.tax);p.tax=0}
  if(m.boss===6&&!(m.t%2))m.until[[15,17,18][(m.t/2)%3]]=m.t+2
  if(m.t)draw(p)
+ if(m.night!=null&&m.t%4===0)nightRule()
 }
 function clean(){
  for(let p of m.p)p.u=p.u.filter(u=>{if(u.hp>0)return true;if(!u.token)p.bin.push(u.id);if(cards[u.id].effect.includes('death'))draw(p);return false})
