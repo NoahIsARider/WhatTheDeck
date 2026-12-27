@@ -203,4 +203,13 @@ What is not here yet is listed in [TODO.md](TODO.md) honestly: the card pool is 
 
 Original concept, art direction and design: Noah (NoahIsARider). Implementation and asset production: built with AI assistance.
 
-Licence: all rights reserved, no redistribution of the art assets.
+## Licence
+
+What the Deck?! ships under two licenses, split by what the file is.
+
+| What | License | Terms |
+| --- | --- | --- |
+| **Source code** — `index.html`, `style.css`, `game.js`, `ui.js`, `art.js`, `tests.js`, `scripts/`, `desktop/` | [MIT](LICENSE) | use, modify and commercialise freely; keep the copyright notice |
+| **Artwork and game content** — every image in `assets/`, `docs/screenshots/` and `Concepts/`, the name and card frame, and all card, boss, room and DLC text and data in `cinema.js`, `coldwar.js`, `game.js` and `themes.js` | [All rights reserved](ARTWORK-LICENSE.md) | no reuse, redistributing, derivative works, commercial use or model training without written permission |
+
+Looking at the art and quoting a short excerpt with credit is fine; open an issue for permission to do anything else. See [ARTWORK-LICENSE.md](ARTWORK-LICENSE.md) and [RIGHTS.md](RIGHTS.md) for the exact scope and terms.
