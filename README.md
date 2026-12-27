@@ -17,7 +17,7 @@ Play offline in a browser or use the Windows portable build. All artwork ships w
 
 Dog takes a free bite of a burger. The receipt says he bought Tuesday. Now the tax office wants seven nights of back payments, and the only witness is a television with a missing tape.
 
-**[Download the demo](https://github.com/NoahIsARider/WhatTheDeck/releases/tag/v1.3.0-demo)** and choose **Night Shift** on the main menu. Follow the yellow road through five stops, starting at the Mall of Doom. Each victory saves your progress separately from Boss Run.
+**[Download What the Deck?! v1.3.0](https://github.com/NoahIsARider/WhatTheDeck/releases/tag/v1.3.0)** and choose **Night Shift** on the main menu. Follow the yellow road through five stops, starting at the Mall of Doom. Each victory saves your progress separately from Boss Run.
 
 ![The route from the ruined mall through Dream Tax and police headquarters to the lunar baggage depot](docs/screenshots/night-map.jpg)
 
@@ -211,7 +211,7 @@ There is no Canvas, SVG, CSS illustration or icon font in the running game. Numb
 
 ## State of the build
 
-This is the demo release: a complete, playable run from the main menu to the final rival, with saves, rewards, deck building and eight rooms. The paid version will add the rest of the card pool, the card-removal and result screens, and more content on top of this build.
+The full game includes Boss Run, Cold War, Midnight Cinema and Night Shift. Version 1.3.0 is available for Windows x64 and offline browser play.
 
 What is not here yet is listed in [TODO.md](TODO.md) honestly: the card pool is about half the size the design sheet calls for, the card-removal screen is still plain text buttons, the result screen does not report damage or turn counts, and the build has not had a full human playtest.
 
