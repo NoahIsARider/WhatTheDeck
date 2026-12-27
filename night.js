@@ -1,6 +1,82 @@
 // Night Shift. Each stop keeps its own checkpoint after the final encounter.
 const nightStops=['Mall of Doom','Dream Tax','Guilty Again','Lost & Found','Moon Junk']
 const nightFirst=[0,5,9,14,18,19]
+// Each row of the dedicated art sheet belongs to one map stop.
+const nightStart=cards.length
+const nightCards=[
+ ['Free Sample',0,'Heal 1 and draw one.'],
+ ['Pump Up',2,'Front ally gets +3/+2. Empty? Draw.'],
+ ['Matinee',3,'Draw two. Gain 1 energy per ally.'],
+ ['Cold Feet',1,'Stun the front foe. Empty? Draw.'],
+ ['No Refunds',4,'Hit for 4. Block the next switch.'],
+ ['Denial',0,'Block a switch. Lose 1 HP.'],
+ ['Pay Later',2,'Gain 4 energy. Owe 2 next turn.'],
+ ['Brain Rot',3,'All foes lose 1 ATK and 2 HP.'],
+ ['Tax Kiss',1,'Steal 2 HP.'],
+ ['Night Fee',4,'Hit for 3 plus 1 per rival unit.'],
+ ['Alibi',0,'Front ally gains 2 HP. Empty? Heal 1.'],
+ ['False Memory',2,'Front foe has 1 ATK. Empty? Draw.'],
+ ['Exhibit A',3,'Mark rival for +2 damage this turn. Draw.'],
+ ['Rewind',1,'Recover last discard. None? Draw.'],
+ ['Case Closed',4,'Hit for 6 if unguarded, else hit all foes for 3.'],
+ ['Dead Air',1,'Block a switch and draw one.'],
+ ['Spare Key',2,'Fetch a Reality card. None? Draw.'],
+ ['Old Flame',3,'Revive your last unit with Rush. Else heal 3.'],
+ ['Lost Will',4,'All allies gain +2/+2. Draw one.'],
+ ['Last Tape',5,'Ready all allies and heal 4.'],
+ ['Zero G',1,'Bounce front foe. Tokens vanish. Empty? Draw.'],
+ ['Swap Stats',2,'Swap front ally ATK and HP. Draw.'],
+ ['Moon Blink',3,'Stun all foes. Hit rival for 1.'],
+ ['Orbit',4,'Draw three and gain 2 energy.'],
+ ['Bad Landing',5,'Hit all foes for 3 and rival for 4.']
+]
+const nightRows=[0,205,414,614,803,1024]
+sheets['night-cards']=[1536,1024]
+nightCards.forEach(([name,cost,effect],nightCard)=>{
+ const row=Math.floor(nightCard/5)
+ atlas['card'+cards.length]=['night-cards',Math.round(nightCard%5*307.2)+5,nightRows[row]+5,297,nightRows[row+1]-nightRows[row]-10]
+ cards.push({name,cost,effect,nightCard,type:'Actions',atk:0,hp:0})
+})
+function nightPlay(id,p,q){
+ const f=p.u[0],r=q.u[0],atk=u=>u.atk??cards[u.id].atk
+ const buff=(u,n,h)=>{u.atk=atk(u)+n;u.hp+=h}
+ switch(id){
+ case 0:hit(p,-1);draw(p);break
+ case 1:if(f)buff(f,3,2);else draw(p);break
+ case 2:draw(p);draw(p);p.e=Math.min(6,p.e+p.u.length);break
+ case 3:if(r)r.stun=true;else draw(p);break
+ case 4:hit(q,4);p.block=true;break
+ case 5:p.block=true;hit(p,1);break
+ case 6:p.e=Math.min(6,p.e+4);p.tax=(p.tax||0)+2;break
+ case 7:q.u.forEach(u=>{u.atk=Math.max(1,atk(u)-1);hit(u,2)});break
+ case 8:hit(q,2);hit(p,-2);break
+ case 9:hit(q,3+q.u.length);break
+ case 10:if(f)f.hp+=2;else hit(p,-1);break
+ case 11:if(r)r.atk=1;else draw(p);break
+ case 12:q.markedUntil=m.t+1;draw(p);break
+ case 13:if(p.bin.length>1)p.h.push(...p.bin.splice(-2,1));else draw(p);break
+ case 14:if(r)q.u.forEach(u=>hit(u,3));else hit(q,6);break
+ case 15:p.block=true;draw(p);break
+ case 16:{
+  const j=p.deck.findLastIndex(i=>cards[i].type==='Reality')
+  if(j<0)draw(p);else p.h.push(...p.deck.splice(j,1))
+  break
+ }
+ case 17:{
+  const j=p.bin.findLastIndex(i=>cards[i].atk)
+  if(j<0||p.u.length>=3)hit(p,-3)
+  else{const [unit]=p.bin.splice(j,1);p.u.push({id:unit,hp:cards[unit].hp,ready:true})}
+  break
+ }
+ case 18:p.u.forEach(u=>buff(u,2,2));draw(p);break
+ case 19:p.u.forEach(u=>{u.ready=true;delete u.stun});hit(p,-4);break
+ case 20:if(r){q.u.shift();if(!r.token)(q.h.length<8?q.h:q.bin).push(r.id)}else draw(p);break
+ case 21:if(f)[f.hp,f.atk]=[atk(f),f.hp];draw(p);break
+ case 22:q.u.forEach(u=>u.stun=true);hit(q,1);break
+ case 23:draw(p);draw(p);draw(p);p.e=Math.min(6,p.e+2);break
+ case 24:q.u.forEach(u=>hit(u,3));hit(q,4);break
+ }
+}
 const nightCast=[
  ['Burger Rex',4,4,'A free bite of burger. The receipt says we bought Tuesday.'],
  ['Plastic King',3,1,'The toy king winds up a little plastic sun. It rises on command.'],
@@ -98,7 +174,8 @@ function nightStory(k){
  else{
  start(data.deck,nightCast[k][2],Date.now()>>>0)
  m.night=k
- m.p[1].hp=[4,8,13,18].includes(k)?36:24
+ m.p[0].h=Array.from({length:5},(_,j)=>nightStart+i*5+j)
+ m.p[1].hp=m.p[1].maxHP=[4,8,13,18].includes(k)?36:24
  }
  refresh()
  })
@@ -107,9 +184,9 @@ function nightStory(k){
 }
 function nightArena(){
  reset(battle);nightScene(m.night)
- nightFigure(m.night,449,1,163)
+ nightFigure(m.night,431,10,183)
  const i=nightRooms[m.night]
- nightPaint(box(-62,[21,24,54,56,63,66,76,75][i]+13,764,270,'art'),'tables',i,2,4)
+ nightPaint(box(-62,[21,24,54,56,63,66,76,75][i]+35,764,270,'art'),'tables',i,2,4)
  sprite('duo',-13,180,121,109,'actor night-duo')
 }
 function nightResult(){

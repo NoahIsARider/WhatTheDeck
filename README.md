@@ -17,7 +17,11 @@ Play offline in a browser or use the Windows portable build. All artwork ships w
 
 Dog takes a free bite of a burger. The receipt says he bought Tuesday. Now the tax office wants seven nights of back payments, and the only witness is a television with a missing tape.
 
-**[Download What the Deck?! v1.3.0](https://github.com/NoahIsARider/WhatTheDeck/releases/tag/v1.3.0)** and choose **Night Shift** on the main menu. Follow the yellow road through five stops, starting at the Mall of Doom. Each victory saves your progress separately from Boss Run.
+**[Download What the Deck?! v1.4.0](https://github.com/NoahIsARider/WhatTheDeck/releases/tag/v1.4.0)** and choose **Night Shift** on the main menu. Follow the yellow road through five stops, starting at the Mall of Doom. Each victory saves your progress separately from Boss Run.
+
+Every stop deals five local cards. Keep them or take a mulligan to use your own deck. Find all 25 in **Collection → Night Shift** or **Build Deck → Night Shift**.
+
+Browse the original concept boards for [Mall of Doom](Concepts/NightShift/04-Mall-of-Doom.png), [Dream Tax](Concepts/NightShift/03-Dream-Tax.png), [Guilty Again](Concepts/NightShift/05-Guilty-Again.png), [Lost & Found](Concepts/NightShift/02-Lost-Found.png) and [Moon Junk](Concepts/NightShift/01-Moon-Junk.png).
 
 ![The route from the ruined mall through Dream Tax and police headquarters to the lunar baggage depot](docs/screenshots/night-map.jpg)
 
@@ -38,7 +42,7 @@ Open **Collection → Cinema** to browse 24 original cult-film posters. Select a
 ![Midnight Cinema, reel one](docs/screenshots/midnight-1.jpg)
 ![Midnight Cinema, reel two](docs/screenshots/midnight-2.jpg)
 
-Build a discard pile for High Priest and Final Cut, or pair Ronin with Reverse to attack twice. The browser build includes 162 distinct cards across the base game, Cold War and Midnight Cinema.
+Build a discard pile for High Priest and Final Cut, or pair Ronin with Reverse to attack twice. The game includes 187 distinct cards across the base game, Cold War, Midnight Cinema and Night Shift.
 
 ## What it is
 
@@ -134,7 +138,7 @@ A swaggering guard captain, a vault door the size of a wall, and the spare key.
 
 ![Collection](docs/screenshots/collection.jpg)
 
-162 cards in the collection at the moment, five per page row, filterable. The build screen keeps a live deck list beside the grid:
+Browse 187 cards in the collection. The build screen keeps a live deck list beside the grid.
 
 ![Build deck](docs/screenshots/build-deck.jpg)
 
@@ -164,7 +168,7 @@ Each PDF is the eight panels, one per page, cut from the original 1536x1024 conc
 
 ## Desktop build
 
-Double-click `WhatTheDeck-NightShift-1.3.0-portable.exe` to play on Windows. The window is 1280x720, F11 toggles full screen, F12 opens the developer console.
+Double-click `WhatTheDeck-NightShift-1.4.0-portable.exe` to play on Windows. The window is 1280x720, F11 toggles full screen, F12 opens the developer console.
 
 It is an Electron shell around the same page in `index.html`, so the web build and the exe are always the same game. To rebuild it:
 
@@ -211,7 +215,7 @@ There is no Canvas, SVG, CSS illustration or icon font in the running game. Numb
 
 ## State of the build
 
-The full game includes Boss Run, Cold War, Midnight Cinema and Night Shift. Version 1.3.0 is available for Windows x64 and offline browser play.
+The full game includes Boss Run, Cold War, Midnight Cinema and Night Shift. Version 1.4.0 is available for Windows x64 and offline browser play.
 
 What is not here yet is listed in [TODO.md](TODO.md) honestly: the card pool is about half the size the design sheet calls for, the card-removal screen is still plain text buttons, the result screen does not report damage or turn counts, and the build has not had a full human playtest.
 

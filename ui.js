@@ -152,6 +152,7 @@ function cycle(n){let a=available();boss=a[(a.indexOf(boss)+n+a.length)%a.length
 function illustration(id){return 'card'+(atlas['card'+id]?id:cards[id].art)}
 function card(id,x,y,w,h,fn,extra='',count=''){
  let c=cards[id],a=btn(x,y,w,h,'<b>'+c.name+'</b><span class=art style="width:100%;height:49%;'+((c.film!=null||c.cold||id>=60&&id<95)?paint(illustration(id)):paint(illustration(id),w-4,Math.round(h*0.49),'cover'))+'"></span><em>'+(c.atk?c.atk+' / '+c.hp+'  ':'')+c.effect+'</em><i>'+(scene===battle?cost(id):c.cost)+'</i>'+count,fn,'card '+((c.film!=null||c.cold||id>=60&&id<95)?'house ':'')+extra,c.name+' / '+c.effect)
+ if(c.nightCard!=null)a.querySelector('.art').style.cssText='width:100%;height:49%;'+paint(illustration(id))
  if(c.film!=null)a.classList.add('filmcard');a.title=c.type+' • '+c.name+' • '+c.effect;return a
 }
 function library(build=false,back=menu,initialFilter="All",preset=data.deck){
@@ -159,7 +160,8 @@ function library(build=false,back=menu,initialFilter="All",preset=data.deck){
  function show(){
  reset(show,5);box(119,45,504,280,'poster');sprite('duo',-8,258,143,117,'actor').style.cssText+=';z-index:40'
  sprite(edit?'Build Deck':'Card Collection',151,2,279,40)
- let ids=cards.map((c,i)=>i).filter(i=>filter==='Cinema'?cards[i].film!=null:filter==='Cold War'?cards[i].cold:filter==='All'||filter==='Deck'&&draft.includes(i)||cards[i].type===filter)
+ let ids=cards.map((c,i)=>i).filter(i=>filter==='Night Shift'?cards[i].nightCard!=null:filter==='Cinema'?cards[i].film!=null:filter==='Cold War'?cards[i].cold:filter==='All'||filter==='Deck'&&draft.includes(i)||cards[i].type===filter)
+ if(typeof nightSign==='function')nightSign(7,6,48,104,()=>{filter='Night Shift';page=0;show()})
  ;['All','Units','Actions','Reality','Rules','Deck'].forEach((v,i)=>plank(131+i*81,51,76,19,v,()=>{filter=v;page=0;show()},v===filter))
  if(typeof coldHub==='function')plank(6,edit?275:183,104,26,'Cold War',()=>{filter='Cold War';page=0;show()},true)
  if(typeof cinema==='function'&&!edit)plank(6,216,104,29,'Cinema',()=>cinema(),true)
@@ -171,7 +173,8 @@ function library(build=false,back=menu,initialFilter="All",preset=data.deck){
  stage.replaceChildren()
  sprite('felt',0,0,640,360);box(0,0,640,360,'shade')
  panel(cards[id].name,cards[id].effect,41,277)
- sprite(illustration(id),cards[id].film!=null?266:248,115,cards[id].film!=null?108:144,144)
+ if(cards[id].nightCard!=null)sprite(illustration(id),211,119,218,139)
+ else sprite(illustration(id),cards[id].film!=null?266:248,115,cards[id].film!=null?108:144,144)
  plank(260,271,120,27,'Back',show)
  return
  }
@@ -235,7 +238,7 @@ function battle(){
  btn(578,249,49,20,'Pause',pause,'small')
  box(163,21,164,15,'hint',q.h.length+' in hand · '+q.deck.length+' left · ϟ '+q.e)
  for(let [who,person] of m.p.entries())person.u.forEach((u,i)=>{
- let a=btn((who?331:126)+i*63,127,57,68,'<span class=art style="width:50px;height:47px;'+paint(illustration(u.id))+'"></span><strong>'+(u.ready?'★ ':'')+power(u)+' / ♥ '+u.hp+'</strong>',()=>{
+ let a=btn((who?331:126)+i*63,m.night!=null?155:127,57,68,'<span class=art style="width:50px;height:47px;'+paint(illustration(u.id))+'"></span><strong>'+(u.ready?'★ ':'')+power(u)+' / ♥ '+u.hp+'</strong>',()=>{
  if(!live)return
  if(who){if(unit>=0)attack(unit,i);else if(p.h[sel]===5)play(sel,i);else return;refresh()}
  else if(u.ready){unit=unit===i?-1:i;sel=-1;battle()}
@@ -267,7 +270,7 @@ function battle(){
  }else if(m.phase==='discard')box(199,204,239,21,'tag gold','Discard one card')
  else if(m.phase==='play'){
  if(!live){info.hidden=false;info.innerText='Rival is thinking…';timer=setTimeout(()=>{m.note='';ai();refresh()},650)}
- else if(target)box(180,208,278,18,'tag gold small',q.u.length?'Pick a rival unit':'Hit the rival heart')
+ else if(target)box(180,m.night!=null?130:208,278,18,'tag gold small',q.u.length?'Pick a rival unit':'Hit the rival heart')
  else if(sel>=0){panel(cards[p.h[sel]].name,cards[p.h[sel]].effect+' Ends your turn.',105,124);plank(194,184,108,29,'Cancel',refresh);plank(339,184,108,29,'Switch',()=>{play(sel);refresh()},true)}
  }else if(m.phase==='over')result()
  else mode()

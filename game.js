@@ -73,7 +73,7 @@ function loseHp(target,amount){
    m.hits??=[0,0]
    m.hits[side]+=Math.min(Math.max(0,target.hp),amount)
  }
- target.hp=Math.min(side<0?99:30,target.hp-amount)
+ target.hp=Math.min(side<0?99:(target.maxHP??30),target.hp-amount)
 }
 function hit(p,n){
  let amount=active(14)?-n:n
@@ -145,6 +145,7 @@ function play(i,j){
  if(c.atk)deploy(id,p,q)
  else p.bin.push(id)
  if(c.film!=null)projectFilm(c.film,p,q)
+ if(c.nightCard!=null)nightPlay(c.nightCard,p,q)
  if(id===5)hit(q.u[j],2)
  if(id===6)hit(p,-4)
  if(id===7){draw(p);draw(p);if(p.h.length){if(m.t%2)p.bin.push(p.h.pop());else m.phase='discard'}}
